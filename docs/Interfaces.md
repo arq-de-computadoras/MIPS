@@ -72,11 +72,13 @@ Sea `instruction[31:0]` la instrucción leída de la memoria de instrucciones.
 | `register_file`      | `src/register_file.v`      | `tb/tb_register_file.v` | Pendiente    |
 | `alu`                | `src/alu.v`                | `tb/tb_alu.v`           | Pendiente    |
 | `alu_control`        | `src/alu_control.v`        | `tb/tb_alu_control.v`   | Pendiente    |
-| `control_unit`       | `src/control_unit.v`       | `tb/tb_control_unit.v`  | Pendiente    |
-| `data_memory`        | `src/data_memory.v`        | `tb/tb_data_memory.v`   | Pendiente    |
+| `control_unit`       | `src/control_unit.v`       | `tb/tb_control_unit.v`  | Implementado |
+| `data_memory`        | `src/data_memory.v`        | `tb/tb_data_memory.v`   | Implementado |
 | `sign_ext`           | `src/sign_ext.v`           | `tb/tb_sign_ext.v`      | Pendiente    |
 | `mux2`               | `src/mux2.v`               | `tb/tb_mux2.v`          | Pendiente    |
 | `mips_top`           | `src/mips_top.v`           | `tb/tb_mips_top.v`      | Pendiente    |
+
+Prueba en conjunto de `control_unit` + `data_memory`: `tb/tb_control_dmem.v`.
 
 #### 4.2 `pc` — Contador de programa
 
@@ -185,6 +187,8 @@ Combinacional. Implementa la tabla de la sección 7.
 #### 4.9 `data_memory` — Memoria de datos
 
 Palabras de 32 bits. **Escritura en flanco de subida** cuando `MemWrite = 1`. **Lectura combinacional**: si `MemRead = 0`, `read_data` vale `0`.
+
+Precarga: todas las posiciones arrancan en `0` y después se carga `MEM_FILE` con `$readmemh` (la línea N del archivo va a la palabra N, es decir, a la dirección de byte 4·N). Con `MEM_FILE = ""` no se carga ningún archivo. El testbench usa `mem/tests/dmem_tb.hex`.
 
 | Parámetro   | Valor por defecto     | Descripción    |
 | ----------- | --------------------- | -------------- |
@@ -297,7 +301,7 @@ Para `ALUOp = 010` con un `funct` no soportado, `ALUCtrl` queda en `3'bxxx` para
 
 ### 7. Tabla de control (opcode → señales)
 
-`x` significa "no importa". Al implementar `control_unit` en Verilog, las `x` se resuelven con un valor concreto (por ejemplo, 0), salvo que se documente otro criterio.
+`x` significa "no importa". En `src/control_unit.v` **todas las `x` se implementan como 0** (para j, `ALUOp = 000`), para que no aparezcan valores X en las formas de onda. Un opcode no soportado pone todas las señales en 0: no escribe registros ni memoria y no salta.
 
 | Instrucción                     | `opcode` | RegDst | ALUSrc | MemtoReg | RegWrite | MemRead | MemWrite | Branch | Jump | ExtOp | ALUOp |
 | ------------------------------- | -------- | ------ | ------ | -------- | -------- | ------- | -------- | ------ | ---- | ----- | ----- |

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Compila y ejecuta los testbenches del proyecto MIPS con Icarus Verilog.
 
@@ -45,12 +45,13 @@ New-Item -ItemType Directory -Force -Path $Build | Out-Null
 # ------------------------------------------------------------------
 $Tests = @(
     @{ Name = "pc_imem";       Tb = "tb/tb_pc_imem.v";       Src = @("src/pc.v", "src/instruction_memory.v") },
-    @{ Name = "next_pc_logic"; Tb = "tb/tb_next_pc_logic.v"; Src = @("src/next_pc_logic.v") }
+    @{ Name = "next_pc_logic"; Tb = "tb/tb_next_pc_logic.v"; Src = @("src/next_pc_logic.v") },
+    @{ Name = "control_unit";  Tb = "tb/tb_control_unit.v";  Src = @("src/control_unit.v") },
+    @{ Name = "data_memory";   Tb = "tb/tb_data_memory.v";   Src = @("src/data_memory.v") },
+    @{ Name = "control_dmem";  Tb = "tb/tb_control_dmem.v";  Src = @("src/control_unit.v", "src/data_memory.v") }
     # @{ Name = "register_file"; Tb = "tb/tb_register_file.v"; Src = @("src/register_file.v") },
     # @{ Name = "alu";           Tb = "tb/tb_alu.v";           Src = @("src/alu.v") },
     # @{ Name = "alu_control";   Tb = "tb/tb_alu_control.v";   Src = @("src/alu_control.v") },
-    # @{ Name = "control_unit";  Tb = "tb/tb_control_unit.v";  Src = @("src/control_unit.v") },
-    # @{ Name = "data_memory";   Tb = "tb/tb_data_memory.v";   Src = @("src/data_memory.v") },
     # @{ Name = "sign_ext";      Tb = "tb/tb_sign_ext.v";      Src = @("src/sign_ext.v") },
     # @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) }
 )
