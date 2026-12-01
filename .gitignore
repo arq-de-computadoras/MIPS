@@ -1,0 +1,80 @@
+# Obsidian output_files
+.obsidian
+
+# --- Salidas de simulacion (se regeneran al simular) ---
+# Icarus Verilog: ejecutable compilado
+*.vvp
+# Formas de onda (GTKWave)
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+# ModelSim / Questa
+*.wlf
+
+# --- Sesiones de GTKWave ---
+*.gtkw
+
+# --- Verilator ---
+obj_dir/
+
+# --- ModelSim / Questa ---
+work/
+transcript
+vsim.wlf
+modelsim.ini
+
+# --- Vivado ---
+*.jou
+*.log
+*.str
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.xpr
+webtalk*
+
+# --- Quartus ---
+db/
+incremental_db/
+output_files/
+*.qws
+
+# --- Compilacion generica ---
+build/
+out/
+*.o
+
+# --- Python (ensamblador o scripts auxiliares) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Temporales ---
+*.tmp
+*.bak
+*.orig
+
+# ============================================================
+# Lo que SI se versiona (no ignorar):
+#   src/*.v, tb/*.v, mem/**/*.hex, docs/**, README.md
+#   docs/assets/waveforms/*.png (capturas para el reporte)
+# ============================================================
