@@ -7,7 +7,7 @@ export const grupos = [
     secciones: [
       { id: 'integrantes',   titulo: 'Integrantes',                 estado: 'borrador' },
       { id: 'objetivo',      titulo: 'Objetivo',                    estado: 'listo' },
-      { id: 'diagrama',      titulo: 'Diagrama',                    estado: 'pendiente' },
+      { id: 'diagrama',      titulo: 'Diagrama',                    estado: 'listo' },
       { id: 'modulos',       titulo: 'Módulos y controles',         estado: 'borrador' },
       { id: 'instrucciones', titulo: 'Instrucciones implementadas', estado: 'listo' },
       { id: 'memorias',      titulo: 'Organización de memorias',    estado: 'listo' },

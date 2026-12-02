@@ -43,6 +43,9 @@ New-Item -ItemType Directory -Force -Path $Build | Out-Null
 # Registro de testbenches. Agregar aquí cada testbench nuevo.
 # Si falta algún archivo, se omite (SKIP).
 # ------------------------------------------------------------------
+# Fuentes de las pruebas que usan el testbench base: todo src/ más tb/tb_base.v
+$TopSrcs = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) + @("tb/tb_base.v")
+
 $Tests = @(
     @{ Name = "pc_imem";       Tb = "tb/tb_pc_imem.v";       Src = @("src/pc.v", "src/instruction_memory.v") },
     @{ Name = "next_pc_logic"; Tb = "tb/tb_next_pc_logic.v"; Src = @("src/next_pc_logic.v") },
@@ -56,7 +59,8 @@ $Tests = @(
     @{ Name = "sign_ext";      Tb = "tb/tb_sign_ext.v";      Src = @("src/sign_ext.v") },
     @{ Name = "mux2";          Tb = "tb/tb_mux2.v";          Src = @("src/mux2.v") },
     @{ Name = "exec_path";     Tb = "tb/tb_exec_path.v";     Src = @("src/control_unit.v", "src/register_file.v", "src/sign_ext.v", "src/mux2.v", "src/alu_control.v", "src/alu.v", "src/data_memory.v") },
-    @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) }
+    @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) },
+    @{ Name = "ejemplo_base";  Tb = "tb/tb_ejemplo_base.v";  Src = $TopSrcs }
 )
 
 function Show-Tests {

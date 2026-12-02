@@ -127,8 +127,13 @@ export default function ReportContent({ onOpenInterfaces }) {
       <Section id="diagrama">
         {diagramas.length > 0 ? (
           <figure className="figure">
-            <img src={diagramas[0]} alt="Diagrama del datapath monociclo implementado, con módulos, anchos de buses y señales de control" />
-            <figcaption>Figura 1. Datapath monociclo implementado: módulos, anchos de buses y señales de control.</figcaption>
+            <a href={diagramas[0]} target="_blank" rel="noreferrer" title="Abrir el diagrama en tamaño completo">
+              <img src={diagramas[0]} alt="Diagrama del datapath monociclo implementado, con módulos, anchos de buses y señales de control" />
+            </a>
+            <figcaption>
+              Figura 1. Datapath monociclo implementado: módulos, instancias, anchos de buses y señales de control.
+              Haz clic en la imagen para verla en tamaño completo.
+            </figcaption>
           </figure>
         ) : (
           <Pending>Diagrama de la implementación con nombres de módulos, anchos de buses y señales de control.</Pending>

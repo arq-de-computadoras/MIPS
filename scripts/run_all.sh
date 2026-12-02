@@ -25,6 +25,9 @@ mkdir -p "$BUILD"
 # Registro de testbenches: "nombre|testbench|archivos fuente (separados por espacio)"
 # Agregar aquí cada testbench nuevo. Si falta algún archivo, se omite (SKIP).
 # ------------------------------------------------------------------
+# Fuentes de las pruebas que usan el testbench base: todo src/ mas tb/tb_base.v
+TOP_SRCS="src/*.v tb/tb_base.v"
+
 TESTS=(
   "pc_imem|tb/tb_pc_imem.v|src/pc.v src/instruction_memory.v"
   "next_pc_logic|tb/tb_next_pc_logic.v|src/next_pc_logic.v"
@@ -39,6 +42,7 @@ TESTS=(
   "mux2|tb/tb_mux2.v|src/mux2.v"
   "exec_path|tb/tb_exec_path.v|src/control_unit.v src/register_file.v src/sign_ext.v src/mux2.v src/alu_control.v src/alu.v src/data_memory.v"
   "mips_top|tb/tb_mips_top.v|src/*.v"
+  "ejemplo_base|tb/tb_ejemplo_base.v|$TOP_SRCS"
 )
 
 # ------------------------------------------------------------------
