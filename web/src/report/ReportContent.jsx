@@ -1,0 +1,369 @@
+import interfacesMd from '../../../docs/Interfaces.md?raw'
+import Markdown from '../components/Markdown.jsx'
+import { mdSection } from '../lib/markdown.js'
+import { secciones, etiquetaEstado } from '../data/secciones.js'
+import { repo, curso, integrantes } from '../data/proyecto.js'
+import { instrucciones, formatos } from '../data/instrucciones.js'
+import { testbenches, validacion } from '../data/pruebas.js'
+import { problemas } from '../data/problemas.js'
+
+// Imágenes que el equipo deja en docs/assets/ aparecen solas en el reporte.
+const diagramas = Object.values(import.meta.glob('../../../docs/assets/diagrama.{png,svg,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }))
+const ondas = Object.entries(import.meta.glob('../../../docs/assets/waveforms/*.{png,jpg,jpeg,gif,svg}', { eager: true, query: '?url', import: 'default' }))
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, url]) => ({ url, nombre: path.split('/').pop().replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') }))
+
+const contrato = (prefijo) => mdSection(interfacesMd, prefijo)
+
+export function Badge({ estado }) {
+  return <span className={`badge badge-${estado}`}>{etiquetaEstado[estado] ?? estado}</span>
+}
+
+function Section({ id, children }) {
+  const s = secciones.find((x) => x.id === id)
+  return (
+    <section id={id} className="report-section" aria-labelledby={`${id}-titulo`}>
+      <header className="section-head">
+        <h2 id={`${id}-titulo`}>{s.titulo}</h2>
+        <Badge estado={s.estado} />
+      </header>
+      {children}
+    </section>
+  )
+}
+
+function Pending({ children }) {
+  return (
+    <div className="pending-box">
+      <strong>Pendiente</strong>
+      <p>{children}</p>
+    </div>
+  )
+}
+
+function FormatStrip({ tipo }) {
+  let bit = 32
+  return (
+    <div className="format-row">
+      <span className="format-name">Tipo {tipo}</span>
+      <div className="format-fields">
+        {formatos[tipo].map(([campo, ancho]) => {
+          const hi = bit - 1
+          bit -= ancho
+          return (
+            <div key={campo} className={`field field-${campo}`} style={{ flexGrow: ancho }}>
+              <span className="field-bits">[{hi}:{bit}]</span>
+              <span className="field-name">{campo}</span>
+              <span className="field-width">{ancho}</span>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+const estadoPrueba = { pasa: 'listo', falla: 'falla', omitida: 'borrador', pendiente: 'pendiente' }
+const textoPrueba = { pasa: 'Pasa', falla: 'Falla', omitida: 'Omitida', pendiente: 'Pendiente' }
+
+export default function ReportContent({ onOpenInterfaces }) {
+  const listas = secciones.filter((s) => s.estado === 'listo').length
+
+  return (
+    <>
+      <header className="report-hero">
+        <h1>Datapath monociclo MIPS de 32 bits</h1>
+        <p className="lead">
+          Reporte técnico del proyecto final de {curso.materia}. {curso.escuela}, ciclo {curso.ciclo}.
+        </p>
+        <div className="report-progress">
+          <span>Avance del reporte</span>
+          <div className="xp-progress" role="progressbar" aria-valuemin={0} aria-valuemax={secciones.length} aria-valuenow={listas}>
+            <div style={{ width: `${(listas / secciones.length) * 100}%` }} />
+          </div>
+          <span>{listas} de {secciones.length} secciones listas</span>
+        </div>
+      </header>
+
+      <Section id="integrantes">
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Integrante</th><th>GitHub</th><th>Módulos</th><th>Pruebas</th></tr>
+            </thead>
+            <tbody>
+              {integrantes.map((i) => (
+                <tr key={i.usuario}>
+                  <td>{i.nombre ?? <em className="muted">Por confirmar</em>}</td>
+                  <td><a href={`https://github.com/${i.usuario}`} target="_blank" rel="noreferrer">@{i.usuario}</a></td>
+                  <td>{i.modulos}</td>
+                  <td>{i.pruebas}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="objetivo">
+        <p>
+          Implementar en Verilog el datapath monociclo MIPS de 32 bits trabajado en clase y demostrar, mediante
+          simulación, la ejecución de las 13 instrucciones obligatorias, el recorrido de los datos y las señales de control.
+        </p>
+        <p>
+          Cada instrucción se valida por separado: se prepara un estado inicial, se ejecuta la instrucción codificada
+          y se comprueba el estado resultante.
+        </p>
+        <dl className="facts">
+          <dt>Componentes</dt>
+          <dd>PC, memoria de instrucciones, banco de 32 registros de 32 bits, ALU, unidad de control, control de la ALU, memoria de datos, multiplexores, extensor de inmediato y lógica de siguiente PC.</dd>
+          <dt>Modelo</dt>
+          <dd>Monociclo: cada instrucción se completa en un ciclo de reloj. Los saltos son inmediatos, sin ranura de retardo.</dd>
+          <dt>Simulación</dt>
+          <dd>Icarus Verilog. Los scripts del repositorio compilan y ejecutan todos los testbenches con un solo comando.</dd>
+        </dl>
+      </Section>
+
+      <Section id="diagrama">
+        {diagramas.length > 0 ? (
+          <figure className="figure">
+            <img src={diagramas[0]} alt="Diagrama del datapath monociclo implementado, con módulos, anchos de buses y señales de control" />
+            <figcaption>Figura 1. Datapath monociclo implementado: módulos, anchos de buses y señales de control.</figcaption>
+          </figure>
+        ) : (
+          <Pending>Diagrama de la implementación con nombres de módulos, anchos de buses y señales de control.</Pending>
+        )}
+        <h3>Conexiones entre módulos</h3>
+        <p>Cada señal interna del top, con su ancho, el módulo que la produce y los que la reciben.</p>
+        <Markdown shift={1}>{contrato('8.')}</Markdown>
+      </Section>
+
+      <Section id="modulos">
+        <p>
+          El procesador se divide en módulos con nombres y puertos acordados en el contrato de interfaces. La unidad
+          de control decodifica el opcode y genera las señales de control. La operación de la ALU se decide en dos
+          niveles: la unidad de control manda ALUOp y el control de la ALU lo combina con el campo funct.
+        </p>
+        <p>
+          Frente al diagrama de clase hay dos cambios: ALUOp pasa a 3 bits para que andi, ori y slti tengan su propia
+          operación, y la señal ExtOp elige entre extensión con signo y con ceros.
+        </p>
+        <h3>Módulos</h3>
+        <Markdown shift={1}>{contrato('4.1')}</Markdown>
+        <h3>Multiplexores</h3>
+        <Markdown shift={1}>{contrato('5.')}</Markdown>
+        <h3>Codificación de la ALU</h3>
+        <Markdown shift={1}>{contrato('6.')}</Markdown>
+        <h3>Tabla de control</h3>
+        <Markdown shift={1}>{contrato('7.')}</Markdown>
+        <p><button type="button" onClick={onOpenInterfaces}>Ver el contrato completo</button></p>
+      </Section>
+
+      <Section id="instrucciones">
+        <p>Las 13 instrucciones usan tres formatos de 32 bits. Los números de abajo son el ancho de cada campo.</p>
+        <div className="formats">
+          {['R', 'I', 'J'].map((t) => <FormatStrip key={t} tipo={t} />)}
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Instrucción</th><th>Formato</th><th>opcode</th><th>funct</th><th>Sintaxis</th><th>Operación</th></tr>
+            </thead>
+            <tbody>
+              {instrucciones.map((i) => (
+                <tr key={i.mnem}>
+                  <td><code>{i.mnem}</code></td>
+                  <td><span className={`fmt fmt-${i.formato}`}>{i.formato}</span></td>
+                  <td><code>{i.opcode}</code></td>
+                  <td><code>{i.funct ?? '—'}</code></td>
+                  <td><code>{i.sintaxis}</code></td>
+                  <td>{i.operacion}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="memorias">
+        <p>
+          Las dos memorias guardan palabras de 32 bits: 256 palabras, 1 KB cada una. El PC y las direcciones de lw y sw
+          son direcciones de byte alineadas a 4, así que el índice de la palabra es la dirección entre 4, es decir, los
+          bits <code>addr[9:2]</code>.
+        </p>
+        <div className="table-wrap narrow">
+          <table>
+            <thead><tr><th>Dirección de byte</th><th>Palabra</th><th>Nota</th></tr></thead>
+            <tbody>
+              <tr><td><code>0x000</code></td><td>0</td><td>Primera palabra</td></tr>
+              <tr><td><code>0x004</code></td><td>1</td><td>Siguiente instrucción (PC + 4)</td></tr>
+              <tr><td><code>0x3FC</code></td><td>255</td><td>Última palabra</td></tr>
+              <tr><td><code>0x400</code></td><td>0</td><td>Fuera de rango: se enrolla</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Precarga: al iniciar la simulación todas las posiciones valen 0 y después se leen archivos <code>.hex</code> con
+          <code> $readmemh</code>, una palabra por línea. Cada prueba usa sus propios archivos en <code>mem/tests/</code>, y el
+          testbench base los vuelve a cargar después del reset para que todas las pruebas arranquen del mismo estado.
+        </p>
+        <h3>Memoria de instrucciones</h3>
+        <Markdown shift={1}>{contrato('4.3')}</Markdown>
+        <h3>Memoria de datos</h3>
+        <Markdown shift={1}>{contrato('4.9')}</Markdown>
+      </Section>
+
+      <Section id="pruebas">
+        <h3>Cómo reproducir las pruebas</h3>
+        <p>Desde la raíz del repositorio, con Icarus Verilog instalado:</p>
+        <pre className="console">{`# Linux / macOS
+./scripts/run_all.sh
+
+# Windows (PowerShell)
+.\\scripts\\run_all.ps1
+
+# Una sola prueba y sus formas de onda
+./scripts/run_all.sh control_unit --wave`}</pre>
+
+        <h3>Testbenches</h3>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Testbench</th><th>Qué comprueba</th><th>Resultado</th></tr></thead>
+            <tbody>
+              {testbenches.map((t) => (
+                <tr key={t.nombre}>
+                  <td><code>{t.nombre}</code></td>
+                  <td>{t.cubre}{t.nota && <span className="muted"> ({t.nota})</span>}</td>
+                  <td className="nowrap">
+                    <span className={`badge badge-${estadoPrueba[t.estado]}`}>{textoPrueba[t.estado]}</span>
+                    {t.resultado !== '—' && <span className="count"> {t.resultado}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Tabla de validación</h3>
+        <p>Una fila por caso: instrucción codificada, estado inicial, controles esperados y resultado observado.</p>
+        <div className="table-wrap">
+          <table className="validation">
+            <thead>
+              <tr>
+                <th>Instrucción</th><th>Caso</th><th>Ensamblador</th><th>Código máquina</th>
+                <th>PC y estado inicial</th><th>Controles</th><th>Esperado</th><th>Observado</th><th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {validacion.map((v, k) => (
+                <tr key={k}>
+                  <td><code>{v.instr}</code></td>
+                  <td>{v.caso}</td>
+                  <td><code>{v.ensamblador || '—'}</code></td>
+                  <td><code>{v.codigo || '—'}</code></td>
+                  <td>{v.estadoInicial || '—'}</td>
+                  <td><code>{v.controles || '—'}</code></td>
+                  <td>{v.esperado || '—'}</td>
+                  <td>{v.observado || '—'}</td>
+                  <td><span className={`badge badge-${estadoPrueba[v.resultado] ?? 'pendiente'}`}>{textoPrueba[v.resultado] ?? v.resultado}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Formas de onda</h3>
+        {ondas.length > 0 ? (
+          <div className="gallery">
+            {ondas.map((o) => (
+              <figure key={o.url} className="figure">
+                <img src={o.url} alt={`Forma de onda: ${o.nombre}`} loading="lazy" />
+                <figcaption>{o.nombre}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <Pending>Capturas de las formas de onda con su explicación: al menos un recorrido completo de una instrucción tipo R, una tipo I y una tipo J.</Pending>
+        )}
+      </Section>
+
+      <Section id="problemas">
+        <div className="problems">
+          {problemas.map((p) => (
+            <fieldset key={p.titulo}>
+              <legend>{p.titulo}</legend>
+              <p>{p.detalle}</p>
+              <p><strong>Solución:</strong> {p.solucion}</p>
+            </fieldset>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="conclusiones">
+        {integrantes.map((i) => (
+          <fieldset key={i.usuario}>
+            <legend>{i.nombre ?? `@${i.usuario}`}</legend>
+            <p className="muted">Pendiente.</p>
+          </fieldset>
+        ))}
+      </Section>
+
+      <Section id="ia">
+        <p>Herramientas de IA utilizadas, para qué, qué se incorporó al proyecto y cómo se validó.</p>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Herramienta</th><th>Propósito</th><th>Aportes incorporados</th><th>Validación</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Claude (Anthropic)</td>
+                <td>Planeación</td>
+                <td>Backlog de issues, división de tareas y borrador del contrato de interfaces.</td>
+                <td>El equipo revisó y ajustó el contrato antes de programar.</td>
+              </tr>
+              <tr>
+                <td>Claude (Anthropic)</td>
+                <td>Código Verilog</td>
+                <td>data_memory.v, control_unit.v y sus testbenches; testbenches adicionales de PC, memoria de instrucciones, siguiente PC e integración; testbench base.</td>
+                <td>Simulación con Icarus Verilog: todas las pruebas pasan, y los testbenches detectan errores insertados a propósito.</td>
+              </tr>
+              <tr>
+                <td>Claude (Anthropic)</td>
+                <td>Sitio web</td>
+                <td>Estructura inicial de esta página (React y Vite).</td>
+                <td>Compilación y revisión visual.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="referencias">
+        <ol className="refs">
+          <li>D. A. Patterson y J. L. Hennessy, <cite>Computer Organization and Design: The Hardware/Software Interface</cite>, 5.ª ed., edición MIPS. Morgan Kaufmann, 2013. Capítulo 4.</li>
+          <li>MIPS Technologies, <cite>MIPS Architecture for Programmers, Volume II-A: The MIPS32 Instruction Set Manual</cite>, documento MD00086, revisión 6.06.</li>
+          <li>Material del curso {curso.materia}, {curso.escuela}. Diapositivas; Figura 1, datapath monociclo (diapositiva 17).</li>
+          <li>Icarus Verilog, herramienta de simulación. <a href="https://steveicarus.github.io/iverilog/" target="_blank" rel="noreferrer">steveicarus.github.io/iverilog</a></li>
+          <li>Código externo de este sitio: React, Vite, react-markdown y XP.css (A. Hammad y J. Scales, licencia MIT).</li>
+        </ol>
+      </Section>
+
+      <Section id="repositorio">
+        <p>
+          Código fuente, testbenches, archivos de inicialización y documentación:{' '}
+          <a href={repo.url} target="_blank" rel="noreferrer">{repo.nombre}</a>
+        </p>
+        <pre className="console">{`git clone ${repo.url}.git
+cd MIPS
+./scripts/run_all.sh`}</pre>
+        <dl className="facts">
+          <dt><code>src/</code></dt><dd>Módulos del datapath, uno por archivo.</dd>
+          <dt><code>tb/</code></dt><dd>Testbenches y testbench base.</dd>
+          <dt><code>mem/</code></dt><dd>Programas y estados iniciales (<code>.hex</code>) de cada prueba.</dd>
+          <dt><code>scripts/</code></dt><dd>Compilan y ejecutan todas las pruebas.</dd>
+          <dt><code>docs/</code></dt><dd>Contrato de interfaces, diagrama y capturas.</dd>
+          <dt><code>web/</code></dt><dd>Este reporte (React y Vite).</dd>
+        </dl>
+      </Section>
+    </>
+  )
+}
