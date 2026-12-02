@@ -5,10 +5,10 @@ export const grupos = [
   {
     titulo: 'Proyecto',
     secciones: [
-      { id: 'integrantes',   titulo: 'Integrantes',                 estado: 'borrador' },
+      { id: 'integrantes',   titulo: 'Integrantes',                 estado: 'listo' },
       { id: 'objetivo',      titulo: 'Objetivo',                    estado: 'listo' },
       { id: 'diagrama',      titulo: 'Diagrama',                    estado: 'listo' },
-      { id: 'modulos',       titulo: 'Módulos y controles',         estado: 'borrador' },
+      { id: 'modulos',       titulo: 'Módulos y controles',         estado: 'listo' },
       { id: 'instrucciones', titulo: 'Instrucciones implementadas', estado: 'listo' },
       { id: 'memorias',      titulo: 'Organización de memorias',    estado: 'listo' },
     ],

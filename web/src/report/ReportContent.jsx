@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import interfacesMd from '../../../docs/Interfaces.md?raw'
 import Markdown from '../components/Markdown.jsx'
 import { mdSection } from '../lib/markdown.js'
@@ -6,6 +7,9 @@ import { repo, curso, integrantes } from '../data/proyecto.js'
 import { instrucciones, formatos } from '../data/instrucciones.js'
 import { testbenches, validacion } from '../data/pruebas.js'
 import { problemas } from '../data/problemas.js'
+import { modulos } from '../data/modulos.js'
+import { decodificacion, senales, operacionAlu } from '../data/control.js'
+import { usos } from '../data/caminos.js'
 
 // Imágenes que el equipo deja en docs/assets/ aparecen solas en el reporte.
 const diagramas = Object.values(import.meta.glob('../../../docs/assets/diagrama.{png,svg,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }))
@@ -14,6 +18,9 @@ const ondas = Object.entries(import.meta.glob('../../../docs/assets/waveforms/*.
   .map(([path, url]) => ({ url, nombre: path.split('/').pop().replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') }))
 
 const contrato = (prefijo) => mdSection(interfacesMd, prefijo)
+
+// Trae el diagrama en línea (unos 40 KB) en un archivo aparte
+const DatapathExplorer = lazy(() => import('./DatapathExplorer.jsx'))
 
 export function Badge({ estado }) {
   return <span className={`badge badge-${estado}`}>{etiquetaEstado[estado] ?? estado}</span>
@@ -61,6 +68,11 @@ function FormatStrip({ tipo }) {
       </div>
     </div>
   )
+}
+
+function Bit({ v }) {
+  if (v === 'x' || v === 'xxx') return <span className="dc" title="No importa; en el RTL vale 0">x</span>
+  return <span className={v === 1 ? 'v1' : undefined}>{v}</span>
 }
 
 const estadoPrueba = { pasa: 'listo', falla: 'falla', omitida: 'borrador', pendiente: 'pendiente' }
@@ -145,22 +157,105 @@ export default function ReportContent({ onOpenInterfaces }) {
 
       <Section id="modulos">
         <p>
-          El procesador se divide en módulos con nombres y puertos acordados en el contrato de interfaces. La unidad
-          de control decodifica el opcode y genera las señales de control. La operación de la ALU se decide en dos
-          niveles: la unidad de control manda ALUOp y el control de la ALU lo combina con el campo funct.
+          El procesador se divide en módulos con los nombres y puertos acordados en el contrato de interfaces. En el
+          modelo monociclo cada instrucción recorre todo el datapath en un solo ciclo de reloj: la búsqueda, la
+          decodificación, la ALU y las lecturas son combinacionales, y solo tres cosas guardan estado y cambian en el
+          flanco de subida: el PC, el banco de registros y la memoria de datos.
+        </p>
+
+        <h3>Qué hace cada módulo</h3>
+        <div className="modules">
+          {modulos.map((m) => (
+            <fieldset key={m.nombre}>
+              <legend><code>{m.nombre}</code> <span className="muted">{m.instancia}</span></legend>
+              <p className="module-meta"><code>{m.archivo}</code> · {m.tipo}</p>
+              <p>{m.hace}</p>
+              <dl className="module-io">
+                <dt>Entradas</dt><dd><code>{m.entradas}</code></dd>
+                <dt>Salidas</dt><dd><code>{m.salidas}</code></dd>
+              </dl>
+            </fieldset>
+          ))}
+        </div>
+
+        <h3>De opcode y funct a las señales de control</h3>
+        <p>
+          La decodificación tiene dos niveles. <code>control_unit</code> solo ve el opcode y genera las señales de 1 bit
+          y ALUOp. Después <code>alu_control</code> combina ALUOp con el campo funct: para las tipo R (ALUOp = 010) funct
+          decide la operación; para las demás, ALUOp ya la indica y funct se ignora.
         </p>
         <p>
           Frente al diagrama de clase hay dos cambios: ALUOp pasa a 3 bits para que andi, ori y slti tengan su propia
-          operación, y la señal ExtOp elige entre extensión con signo y con ceros.
+          operación, y ExtOp elige entre extensión con signo y con ceros. Los valores de la tabla salen de simular{' '}
+          <code>control_unit.v</code> y <code>alu_control.v</code>.
         </p>
-        <h3>Módulos</h3>
-        <Markdown shift={1}>{contrato('4.1')}</Markdown>
+        <div className="table-wrap">
+          <table className="decode">
+            <thead>
+              <tr>
+                <th>Instrucción</th><th>opcode</th><th>funct</th>
+                {senales.map((s) => <th key={s}>{s}</th>)}
+                <th>ALUOp</th><th>ALUCtrl</th>
+              </tr>
+            </thead>
+            <tbody>
+              {decodificacion.map((d) => (
+                <tr key={d.mnem}>
+                  <td><code>{d.mnem}</code></td>
+                  <td><code>{d.opcode}</code></td>
+                  <td><code>{d.funct ?? '—'}</code></td>
+                  {senales.map((s) => <td key={s}><Bit v={d.c[s]} /></td>)}
+                  <td><code><Bit v={d.ALUOp} /></code></td>
+                  <td><code><Bit v={d.ALUCtrl} /></code>{d.ALUOp !== 'xxx' && <span className="muted"> {operacionAlu[d.ALUCtrl]}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="muted">
+          x = no importa: esa señal no cambia el resultado de la instrucción. En el RTL todas las x valen 0, para que no
+          aparezcan valores X en las formas de onda. Un opcode no soportado pone todas las señales en 0.
+        </p>
+
+        <h3>Camino de cada instrucción</h3>
+        <p>
+          Elige una instrucción para ver por dónde pasa: se resaltan los cables y bloques que usa, y abajo aparece el
+          recorrido por etapas con sus señales de control.
+        </p>
+        <Suspense fallback={<p className="muted">Cargando el diagrama…</p>}>
+          <DatapathExplorer />
+        </Suspense>
+
+        <h3>Resumen: qué partes usa cada instrucción</h3>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Instrucción</th><th>Lee registros</th><th>Extensor</th><th>ALU</th>
+                <th>Memoria de datos</th><th>Escribe registro</th><th>Siguiente PC</th>
+              </tr>
+            </thead>
+            <tbody>
+              {decodificacion.map((d) => {
+                const u = usos(d.mnem)
+                return (
+                  <tr key={d.mnem}>
+                    <td><code>{d.mnem}</code></td>
+                    <td>{u.leeRegistros ?? '—'}</td>
+                    <td>{u.extensor ? `con ${u.extensor}` : '—'}</td>
+                    <td>{u.alu ?? '—'}</td>
+                    <td>{u.memoria ?? '—'}</td>
+                    <td>{u.escribe ?? '—'}</td>
+                    <td>{u.siguientePc}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+
         <h3>Multiplexores</h3>
         <Markdown shift={1}>{contrato('5.')}</Markdown>
-        <h3>Codificación de la ALU</h3>
-        <Markdown shift={1}>{contrato('6.')}</Markdown>
-        <h3>Tabla de control</h3>
-        <Markdown shift={1}>{contrato('7.')}</Markdown>
         <p><button type="button" onClick={onOpenInterfaces}>Ver el contrato completo</button></p>
       </Section>
 
@@ -212,6 +307,43 @@ export default function ReportContent({ onOpenInterfaces }) {
           <code> $readmemh</code>, una palabra por línea. Cada prueba usa sus propios archivos en <code>mem/tests/</code>, y el
           testbench base los vuelve a cargar después del reset para que todas las pruebas arranquen del mismo estado.
         </p>
+        <h3>Archivos de precarga</h3>
+        <p>
+          <code>mips_top</code> elige los archivos con tres parámetros. Sin cambiarlos se ejecuta el programa del equipo;
+          cada testbench pasa los suyos.
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Memoria</th><th>Parámetro</th><th>Archivo por defecto</th><th>Contenido</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><code>instruction_memory</code></td><td><code>IMEM_FILE</code></td><td><code>mem/program.hex</code></td>
+                <td>Programa de 4 instrucciones: <code>addi $t0, $zero, 5</code>, <code>addi $t1, $zero, 3</code>, <code>add $t2, $t0, $t1</code>, <code>sub $t3, $t0, $t1</code>.</td>
+              </tr>
+              <tr>
+                <td><code>data_memory</code></td><td><code>DMEM_FILE</code></td><td><code>mem/dmem_init.hex</code></td>
+                <td>Todo en 0.</td>
+              </tr>
+              <tr>
+                <td><code>register_file</code></td><td><code>REGS_FILE</code></td><td><code>mem/regs_init.hex</code></td>
+                <td>Todo en 0. La línea N es el registro N; la línea 0 se ignora porque <code>$zero</code> siempre vale 0.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Cuándo cambia cada una</h3>
+        <dl className="facts">
+          <dt>Instrucciones</dt>
+          <dd>Solo lectura. La instrucción aparece en cuanto cambia el PC (lectura combinacional).</dd>
+          <dt>Datos</dt>
+          <dd>
+            lw lee de forma combinacional cuando MemRead = 1; con MemRead = 0 la salida vale 0. sw escribe en el flanco
+            de subida cuando MemWrite = 1, así que el dato nuevo se ve desde el ciclo siguiente.
+          </dd>
+          <dt>Registros</dt>
+          <dd>Las dos lecturas son combinacionales y la escritura ocurre en el flanco de subida cuando RegWrite = 1.</dd>
+        </dl>
+
         <h3>Memoria de instrucciones</h3>
         <Markdown shift={1}>{contrato('4.3')}</Markdown>
         <h3>Memoria de datos</h3>
