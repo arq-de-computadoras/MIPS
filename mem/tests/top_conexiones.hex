@@ -1,0 +1,14 @@
+// Programa de tb/tb_mips_top.v: recorre todas las conexiones del procesador
+// (escritura en rd y rt, memoria, beq tomado y no tomado, j y extension con ceros).
+// Linea N -> direccion 4*N. Registros: mem/tests/exec_regs.hex ($t0 = 5, $t1 = 3).
+// Memoria: mem/tests/dmem_tb.hex (Mem[0x004] = 780 al inicio).
+01095020  // 0x00: add  $t2, $t0, $t1      -> $t2 = 5 + 3 = 8
+AC0A0004  // 0x04: sw   $t2, 4($zero)      -> Mem[0x004] = 8
+8C0B0004  // 0x08: lw   $t3, 4($zero)      -> $t3 = Mem[0x004] = 8
+114B0001  // 0x0C: beq  $t2, $t3, 1        -> tomado (8 = 8): va a 0x14
+200C0063  // 0x10: addi $t4, $zero, 99     (se salta)
+11090001  // 0x14: beq  $t0, $t1, 1        -> no tomado (5 != 3): sigue en 0x18
+08000008  // 0x18: j    0x20               -> salta a 0x20
+200C004D  // 0x1C: addi $t4, $zero, 77     (se salta)
+340D8001  // 0x20: ori  $t5, $zero, 0x8001 -> $t5 = 0x00008001
+1000FFFF  // 0x24: beq  $zero, $zero, -1   -> se queda aqui (fin)

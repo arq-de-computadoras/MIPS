@@ -1,4 +1,3 @@
-`timescale 1ns/1ps
 // ============================================================================
 // control_unit - Unidad de control principal (issue #10)
 //
