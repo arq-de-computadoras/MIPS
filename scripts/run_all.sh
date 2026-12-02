@@ -32,8 +32,9 @@ TESTS=(
   "data_memory|tb/tb_data_memory.v|src/data_memory.v"
   "control_dmem|tb/tb_control_dmem.v|src/control_unit.v src/data_memory.v"
   # "register_file|tb/tb_register_file.v|src/register_file.v"
-  # "alu|tb/tb_alu.v|src/alu.v"
-  # "alu_control|tb/tb_alu_control.v|src/alu_control.v"
+  "alu|tb/tb_alu.v|src/alu.v"
+  "alu_control|tb/tb_alu_control.v|src/alu_control.v"
+  "alu_path|tb/tb_alu_path.v|src/control_unit.v src/alu_control.v src/alu.v"
   # "sign_ext|tb/tb_sign_ext.v|src/sign_ext.v"
   # "mips_top|tb/tb_mips_top.v|src/*.v"
 )
