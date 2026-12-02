@@ -55,8 +55,8 @@ $Tests = @(
     @{ Name = "register_file"; Tb = "tb/tb_register_file.v"; Src = @("src/register_file.v") },
     @{ Name = "sign_ext";      Tb = "tb/tb_sign_ext.v";      Src = @("src/sign_ext.v") },
     @{ Name = "mux2";          Tb = "tb/tb_mux2.v";          Src = @("src/mux2.v") },
-    @{ Name = "exec_path";     Tb = "tb/tb_exec_path.v";     Src = @("src/control_unit.v", "src/register_file.v", "src/sign_ext.v", "src/mux2.v", "src/alu_control.v", "src/alu.v", "src/data_memory.v") }
-    # @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) }
+    @{ Name = "exec_path";     Tb = "tb/tb_exec_path.v";     Src = @("src/control_unit.v", "src/register_file.v", "src/sign_ext.v", "src/mux2.v", "src/alu_control.v", "src/alu.v", "src/data_memory.v") },
+    @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) }
 )
 
 function Show-Tests {

@@ -1,0 +1,3 @@
+// Estado inicial por defecto de la memoria de datos: todo en 0.
+// Linea N = palabra N = direccion de byte 4*N. Lo que no aparece queda en 0.
+00000000  // 0x000

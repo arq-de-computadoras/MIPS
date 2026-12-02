@@ -76,7 +76,7 @@ Sea `instruction[31:0]` la instrucción leída de la memoria de instrucciones.
 | `data_memory`        | `src/data_memory.v`        | `tb/tb_data_memory.v`   | Implementado |
 | `sign_ext`           | `src/sign_ext.v`           | `tb/tb_sign_ext.v`      | Implementado |
 | `mux2`               | `src/mux2.v`               | `tb/tb_mux2.v`          | Implementado |
-| `mips_top`           | `src/mips_top.v`           | `tb/tb_mips_top.v`      | Pendiente    |
+| `mips_top`           | `src/mips_top.v`           | `tb/tb_mips_top.v`      | Implementado |
 
 Prueba en conjunto de `control_unit` + `data_memory`: `tb/tb_control_dmem.v`.
 Prueba en conjunto de la ruta de la ALU (`control_unit` + `alu_control` + `alu`): `tb/tb_alu_path.v`.
@@ -250,6 +250,23 @@ Conecta todos los módulos (issue #12).
 
 Los testbenches observan las señales internas de la sección 8 por jerarquía (por ejemplo `dut.alu_result`) y con las formas de onda.
 
+**Nombres de instancia** (para leer el estado por jerarquía, por ejemplo `dut.u_regfile.regs[8]` o `dut.u_dmem.mem[1]`):
+
+| Instancia       | Módulo               | Arreglo interno o nota |
+| --------------- | -------------------- | ---------------------- |
+| `u_pc`          | `pc`                 |                        |
+| `u_imem`        | `instruction_memory` | `mem`                  |
+| `u_control`     | `control_unit`       |                        |
+| `u_mux1`        | `mux2 #(5)`          | `RegDst`               |
+| `u_regfile`     | `register_file`      | `regs`                 |
+| `u_sign_ext`    | `sign_ext`           |                        |
+| `u_mux2`        | `mux2 #(32)`         | `ALUSrc`               |
+| `u_alu_control` | `alu_control`        |                        |
+| `u_alu`         | `alu`                |                        |
+| `u_dmem`        | `data_memory`        | `mem`                  |
+| `u_mux3`        | `mux2 #(32)`         | `MemtoReg`             |
+| `u_next_pc`     | `next_pc_logic`      | `Mux4` y `Mux5`        |
+
 ---
 
 ### 5. Multiplexores
@@ -372,5 +389,5 @@ MIPS/
 - [ ] Numeración de `Mux1` a `Mux3` frente a la Figura 1 del curso (aquí se asignó en el orden de Patterson y Hennessy: `RegDst`, `ALUSrc`, `MemtoReg`).
 - [x] Nombres de puertos de `register_file`: los de la sección 4.5 (implementado en el issue #6).
 - [x] Comportamiento de `ALUCtrl` ante un `funct` no soportado: `3'bxxx` (implementado en `alu_control`; la ALU también responde `xxx` ante un código no válido).
-- [ ] Puertos del `mips_top` (solo `clk` y `reset` propuestos).
+- [x] Puertos del `mips_top`: solo `clk` y `reset` (implementado en el issue #12).
 - [ ] Nombre del extensor: `sign_ext` (nombre del diagrama) frente a uno más descriptivo como `imm_ext`.

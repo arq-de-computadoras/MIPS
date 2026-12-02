@@ -38,7 +38,7 @@ TESTS=(
   "sign_ext|tb/tb_sign_ext.v|src/sign_ext.v"
   "mux2|tb/tb_mux2.v|src/mux2.v"
   "exec_path|tb/tb_exec_path.v|src/control_unit.v src/register_file.v src/sign_ext.v src/mux2.v src/alu_control.v src/alu.v src/data_memory.v"
-  # "mips_top|tb/tb_mips_top.v|src/*.v"
+  "mips_top|tb/tb_mips_top.v|src/*.v"
 )
 
 # ------------------------------------------------------------------
