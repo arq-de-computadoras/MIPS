@@ -381,8 +381,9 @@ MIPS/
 ├── src/        código fuente (un módulo por archivo)
 ├── tb/         testbenches
 ├── mem/        archivos .hex de precarga (program.hex, regs_init.hex, dmem_init.hex, tests/)
-├── docs/       este contrato, tabla de validación y reporte web
-└── scripts/    utilidades (opcional)
+├── docs/       este contrato, diagrama del datapath (assets/diagrama.svg) y capturas
+├── scripts/    run_all.sh / run_all.ps1 (pruebas) y generar_diagrama.py (diagrama)
+└── web/        reporte web (React + Vite)
 ```
 
 ---
