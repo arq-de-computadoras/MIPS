@@ -1,0 +1,273 @@
+/* Escritorio, ventanas, barra de tareas, menú MIPS y pantalla de arranque */
+
+:root {
+  --face: #ece9d8;
+  --desk: #1f4e8c;
+  --desk-line: rgba(173, 205, 245, 0.08);
+  --desk-line-strong: rgba(173, 205, 245, 0.16);
+  --select: #316ac5;
+  --ink: #0c2e6e;
+  --ui-font: Tahoma, Verdana, 'Segoe UI', sans-serif;
+  --mono: 'Lucida Console', Consolas, 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; overflow: hidden; font-family: var(--ui-font); }
+
+.desktop { position: fixed; inset: 0; display: flex; flex-direction: column; }
+
+/* Fondo: papel de plano azul con cuadrícula y el datapath dibujado en la esquina */
+.desktop-surface {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(var(--desk-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--desk-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-line) 1px, transparent 1px),
+    radial-gradient(ellipse at 25% 15%, #2b65ae 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 95%, #15386a 0%, transparent 55%);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+}
+
+.desktop-surface::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 240px;
+  transform: translate(-40%, -50%);
+  opacity: 0.55;
+  pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 210'%3E%3Cg fill='none' stroke='%23a9c9f2' stroke-width='1.4'%3E%3Crect x='20' y='80' width='46' height='40'/%3E%3Crect x='100' y='60' width='82' height='80'/%3E%3Crect x='216' y='48' width='96' height='104'/%3E%3Cpath d='M346 58l50 26v32l-50 26v-32l12-10-12-10z'/%3E%3Crect x='430' y='60' width='88' height='80'/%3E%3Cpath d='M66 100h34M182 100h34M312 84h34M312 116h34M396 100h34M518 100h16v76H264v-24M43 120v36H8v-56h12'/%3E%3Cpath d='M96 96l4 4-4 4M212 96l4 4-4 4M342 80l4 4-4 4M342 112l4 4-4 4M426 96l4 4-4 4M260 156l4-4 4 4M16 96l4 4-4 4'/%3E%3C/g%3E%3Cg fill='%23a9c9f2' font-family='Lucida Console,monospace' font-size='11'%3E%3Ctext x='31' y='104'%3EPC%3C/text%3E%3Ctext x='120' y='104'%3EInstr.%3C/text%3E%3Ctext x='233' y='104'%3ERegistros%3C/text%3E%3Ctext x='361' y='104'%3EALU%3C/text%3E%3Ctext x='456' y='104'%3EDatos%3C/text%3E%3Ctext x='372' y='194'%3EEscritura%3C/text%3E%3Ctext x='12' y='174'%3E+4%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Iconos del escritorio ---------- */
+.desktop-icons {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.desktop-icon {
+  all: unset;
+  box-sizing: border-box;
+  width: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  color: #fff;
+  font: 12px/1.25 var(--ui-font);
+  text-align: center;
+  text-decoration: none;
+  cursor: default;
+}
+.desktop-icon-img svg { display: block; filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.35)); }
+.desktop-icon-label { padding: 1px 3px; text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.9); }
+.desktop-icon.is-selected .desktop-icon-img { opacity: 0.75; }
+.desktop-icon.is-selected .desktop-icon-label { background: var(--select); text-shadow: none; }
+.desktop-icon:focus-visible .desktop-icon-label { outline: 1px dotted #fff; outline-offset: 1px; }
+
+/* ---------- Ventanas ---------- */
+.app-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 200px;
+  font-family: var(--ui-font);
+}
+.app-window[hidden] { display: none; }
+.app-window.is-max { inset: 0; width: auto; height: auto; border-radius: 0; }
+.app-window .title-bar { flex: none; font-family: 'Trebuchet MS', var(--ui-font); cursor: default; user-select: none; touch-action: none; }
+.app-window.is-max .title-bar { border-radius: 0; }
+.app-window.is-inactive .title-bar { filter: saturate(0.45) brightness(1.2); }
+.app-window .title-bar-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+}
+.title-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.title-icon { flex: none; }
+.title-icon svg { display: block; width: 16px; height: 16px; }
+.app-window-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0 3px;
+  display: flex;
+  flex-direction: column;
+  background: var(--face);
+}
+
+/* ---------- Barra de tareas ---------- */
+.taskbar {
+  position: relative;
+  z-index: 1000;
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  background: linear-gradient(180deg, #3168d5 0%, #4993e6 4%, #2157d7 10%, #2663e0 60%, #1941a5 100%);
+  border-top: 1px solid #0c3daa;
+}
+
+.start-button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px 0 10px;
+  color: #fff;
+  font: italic bold 16px/1 'Trebuchet MS', var(--ui-font);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(180deg, #3c9a3c 0%, #5ec85e 8%, #3a9d3a 50%, #2f7f2f 100%);
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+.start-button:hover { filter: brightness(1.08); }
+.start-button.is-pressed { background: linear-gradient(180deg, #2b742b, #3a8f3a); }
+.start-button:focus-visible { outline: 1px dotted #fff; outline-offset: -4px; }
+.start-button svg { display: block; }
+
+.task-list { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 3px 0; }
+.task-button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 180px;
+  min-width: 0;
+  padding: 0 8px;
+  color: #fff;
+  font: 12px var(--ui-font);
+  background: linear-gradient(180deg, #3c81f3, #2a6ae4);
+  border: 1px solid #1d4fc0;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.25);
+  cursor: default;
+}
+.task-button:hover { background: linear-gradient(180deg, #5394f7, #3577ea); }
+.task-button.is-active { background: linear-gradient(180deg, #1e52b7, #1a4aab); box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.45); }
+.task-button:focus-visible { outline: 1px dotted #fff; outline-offset: -3px; }
+.task-icon svg { display: block; width: 16px; height: 16px; }
+.task-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.tray {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: #fff;
+  font: 12px var(--ui-font);
+  background: linear-gradient(180deg, #0c59b9, #139ee9 8%, #1290e8 20%, #0d8dea 65%, #0f9eed 88%, #095bc9);
+  border-left: 1px solid #092e8a;
+}
+
+/* ---------- Menú MIPS ---------- */
+.start-menu {
+  position: fixed;
+  left: 0;
+  bottom: 30px;
+  z-index: 1100;
+  width: min(440px, 100vw);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #0c3daa;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 2px -2px 12px rgba(0, 0, 0, 0.4);
+  font: 12px var(--ui-font);
+}
+.start-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  background: linear-gradient(180deg, #1868ce, #0e60cb 12%, #0e60cb 80%, #1a5dc3);
+}
+.start-menu-header strong { display: block; font: bold 15px 'Trebuchet MS', var(--ui-font); }
+.start-menu-header span { font-size: 11px; opacity: 0.9; }
+.start-menu-body { display: grid; grid-template-columns: 1.35fr 1fr; }
+.start-menu-col { display: flex; flex-direction: column; padding: 6px; }
+.start-menu-side { background: #d3e5fa; border-left: 1px solid #95bdee; }
+.start-menu-group-title { display: block; padding: 6px 8px 2px; color: #5a6b82; font-size: 11px; }
+.start-menu button,
+.start-menu a {
+  all: unset;
+  display: block;
+  padding: 5px 8px;
+  color: #222;
+  border-radius: 2px;
+  cursor: default;
+}
+.start-menu-side button,
+.start-menu-side a { font-weight: bold; color: var(--ink); }
+.start-menu button:hover,
+.start-menu a:hover,
+.start-menu button:focus-visible,
+.start-menu a:focus-visible { background: var(--select); color: #fff; }
+
+/* ---------- Pantalla de arranque ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  background: #000;
+  color: #dfe7f3;
+  font-family: var(--ui-font);
+  cursor: pointer;
+}
+.boot-logo { display: flex; align-items: center; gap: 16px; }
+.boot-name { font: italic bold 44px/1 'Trebuchet MS', var(--ui-font); }
+.boot-sub { margin-top: 6px; color: #8fa6c8; font-size: 15px; }
+.boot-bar {
+  position: relative;
+  width: 164px;
+  height: 18px;
+  overflow: hidden;
+  border: 2px solid #b2b2b2;
+  border-radius: 4px;
+}
+.boot-bar span {
+  position: absolute;
+  top: 2px;
+  left: -40px;
+  width: 9px;
+  height: 10px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #2838c7, #8aaefa 50%, #2838c7);
+  animation: boot-slide 1.4s linear infinite;
+}
+.boot-bar span:nth-child(2) { animation-delay: 0.12s; }
+.boot-bar span:nth-child(3) { animation-delay: 0.24s; }
+@keyframes boot-slide { to { left: 180px; } }
+.boot-msg { margin: 0; color: #9fb3d1; font-size: 13px; }
+.boot-skip { position: absolute; bottom: 24px; margin: 0; color: #5d6f8a; font-size: 11px; }
+
+/* ---------- Pantallas angostas: ventanas a pantalla completa ---------- */
+@media (max-width: 760px) {
+  .app-window { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; }
+  .app-window .title-bar { border-radius: 0; }
+  .desktop-surface::after { display: none; }
+  .task-button { width: auto; flex: 1; }
+  .start-button { padding-right: 14px; }
+}

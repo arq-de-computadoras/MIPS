@@ -1,0 +1,2 @@
+/* XP.css va en una capa baja: cualquier estilo propio (sin capa) le gana sin pelear por especificidad. */
+@import 'xp.css/dist/XP.css' layer(xp);
