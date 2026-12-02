@@ -21,7 +21,7 @@ export const integrantes = [
     pruebas: 'add, sub, and, or, slt, escritura en $zero y j',
   },
   {
-    nombre: null, // TODO: nombre completo de Cubos27
+    nombre: 'Adriel Bigvai Andrade Borrayo',
     usuario: 'Cubos27',
     modulos: 'PC, memoria de instrucciones, memoria de datos, unidad de control, lógica de siguiente PC, testbench base y diagrama',
     pruebas: 'addi, slti, andi, ori, lw, sw y beq',
