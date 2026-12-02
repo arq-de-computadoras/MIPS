@@ -19,7 +19,7 @@ export const testbenches = [
   { nombre: 'pc_imem_extra',       cubre: 'Reset síncrono, carga de cualquier valor, bits bajos ignorados, última palabra y enrollado', resultado: '—', estado: 'pendiente', nota: 'Por subir al repositorio' },
   { nombre: 'next_pc_logic_extra', cubre: 'Offsets de beq 0, −1, máximo y mínimo; j con índice máximo; desbordamiento de PC + 4', resultado: '—', estado: 'pendiente', nota: 'Por subir al repositorio' },
   { nombre: 'fetch',               cubre: 'PC, memoria de instrucciones, siguiente PC y control conectados ejecutando un programa', resultado: '—', estado: 'pendiente', nota: 'Por subir al repositorio' },
-  { nombre: 'ejemplo_base',        cubre: 'Ejemplo del testbench base: add, sw, lw y beq sobre el procesador completo', resultado: '—', estado: 'pendiente', nota: 'Por subir al repositorio' },
+  { nombre: 'ejemplo_base',        cubre: 'Ejemplo del testbench base: add, sw, lw y beq sobre el procesador completo', resultado: '17/17', estado: 'pasa' },
   { nombre: 'add / sub',           cubre: 'Suma y resta con positivos y negativos', resultado: '—', estado: 'pendiente' },
   { nombre: 'and / or',            cubre: 'Operaciones lógicas con patrones de bits', resultado: '—', estado: 'pendiente' },
   { nombre: 'slt y $zero',         cubre: 'slt verdadero y falso; escritura en $zero', resultado: '—', estado: 'pendiente' },
