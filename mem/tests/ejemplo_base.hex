@@ -1,0 +1,5 @@
+// Programa de tb/tb_ejemplo_base.v (linea N -> direccion 4*N)
+01095020  // 0x00: add $t2, $t0, $t1     -> $t2 = 5 + 3 = 8
+AC0A0004  // 0x04: sw  $t2, 4($zero)     -> Mem[0x04] = 8
+8C0B0000  // 0x08: lw  $t3, 0($zero)     -> $t3 = Mem[0x00] = 500
+1000FFFF  // 0x0C: beq $zero, $zero, -1  -> salta a si misma (fin del programa)

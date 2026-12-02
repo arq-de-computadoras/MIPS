@@ -81,6 +81,7 @@ Sea `instruction[31:0]` la instrucción leída de la memoria de instrucciones.
 Prueba en conjunto de `control_unit` + `data_memory`: `tb/tb_control_dmem.v`.
 Prueba en conjunto de la ruta de la ALU (`control_unit` + `alu_control` + `alu`): `tb/tb_alu_path.v`.
 Prueba en conjunto de la ruta de ejecución y escritura (todos los módulos menos PC, memoria de instrucciones y siguiente PC): `tb/tb_exec_path.v`.
+Testbench base para las pruebas por instrucción: `tb/tb_base.v` (ejemplo de uso en `tb/tb_ejemplo_base.v`, sección 11).
 
 #### 4.2 `pc` — Contador de programa
 
@@ -267,6 +268,8 @@ Los testbenches observan las señales internas de la sección 8 por jerarquía (
 | `u_mux3`        | `mux2 #(32)`         | `MemtoReg`             |
 | `u_next_pc`     | `next_pc_logic`      | `Mux4` y `Mux5`        |
 
+El testbench base (sección 11) solo depende de `u_regfile.regs`, `u_dmem.mem`, `u_imem.mem`, de las señales `pc_out` e `instruction` y de las señales de control con los nombres de la sección 8. Si alguno cambia, se ajusta en el bloque de `` `define `` al inicio de `tb/tb_base.v`.
+
 ---
 
 ### 5. Multiplexores
@@ -391,3 +394,28 @@ MIPS/
 - [x] Comportamiento de `ALUCtrl` ante un `funct` no soportado: `3'bxxx` (implementado en `alu_control`; la ALU también responde `xxx` ante un código no válido).
 - [x] Puertos del `mips_top`: solo `clk` y `reset` (implementado en el issue #12).
 - [ ] Nombre del extensor: `sign_ext` (nombre del diagrama) frente a uno más descriptivo como `imm_ext`.
+
+---
+
+### 11. Testbench base (`tb/tb_base.v`)
+
+Plantilla para todas las pruebas por instrucción, para que sean reproducibles y se vean iguales. Cada prueba instancia `tb_base` con sus archivos de estado inicial y llama a sus tareas:
+
+| Tarea                         | Qué hace                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `start`                       | Abre el `.vcd`, aplica el reset y carga el estado inicial. Queda PC = 0 con la instrucción 0 en curso. |
+| `step(n)`                     | Ejecuta `n` instrucciones (n flancos de subida).                                               |
+| `step_until_pc(dir, max)`     | Ejecuta hasta que el PC valga `dir`; falla si no llega en `max` instrucciones.                |
+| `check_pc(esperado)`          | Compara el PC.                                                                                 |
+| `check_reg(n, esperado)`      | Compara el registro `n`.                                                                       |
+| `check_mem(dir, esperado)`    | Compara la palabra en la dirección de byte `dir` (alineada a 4).                               |
+| `check_ctrl(esperado)`        | Compara las 12 señales de control de la instrucción en curso (orden de la sección 7).         |
+| `check_ctrl_of("lw")`         | Igual, con los valores de la tabla de la sección 7 para esa instrucción.                       |
+| `check_value(etq, obt, esp)`  | Compara cualquier otro valor de 32 bits (por ejemplo `tb.dut.alu_result`).                     |
+| `section("...")`              | Imprime un título para separar casos.                                                          |
+| `show_state`                  | Imprime el PC, la instrucción y los registros distintos de 0.                                  |
+| `finish`                      | Imprime el resumen (`RESULTADO: ...`) y termina.                                               |
+
+- **Estado inicial:** parámetros `IMEM_FILE`, `REGS_FILE` y `DMEM_FILE`. Después del reset, el testbench pone todo en 0 y vuelve a leer los tres archivos, para que una instrucción que escriba durante el ciclo de reset no altere el estado de la prueba. Por convención: `mem/tests/<caso>.hex` (programa), `mem/tests/<caso>_regs.hex` y `mem/tests/<caso>_dmem.hex`; si una prueba no necesita estado propio, usa `mem/regs_init.hex` y `mem/dmem_init.hex` (todo en 0).
+- **Formas de onda:** `TEST_NAME` debe ser el nombre del archivo del testbench (por ejemplo `"tb_add"`), así el `.vcd` termina en `build/tb_add.vcd` y `--wave` / `-Wave` lo encuentra.
+- **Registro en los scripts:** `"add|tb/tb_add.v|$TOP_SRCS"` en `run_all.sh` y `@{ Name = "add"; Tb = "tb/tb_add.v"; Src = $TopSrcs }` en `run_all.ps1`.

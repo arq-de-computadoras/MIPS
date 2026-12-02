@@ -1,0 +1,4 @@
+// Memoria de datos inicial de tb/tb_ejemplo_base.v
+// Linea N = palabra N = direccion de byte 4*N
+000001F4  // 0x000: 500
+00000000  // 0x004: 0 (aqui escribe el sw)
