@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <g fill="#b9c4d6">
+    <rect x="9" y="2" width="2" height="5"/><rect x="15" y="2" width="2" height="5"/><rect x="21" y="2" width="2" height="5"/>
+    <rect x="9" y="25" width="2" height="5"/><rect x="15" y="25" width="2" height="5"/><rect x="21" y="25" width="2" height="5"/>
+    <rect x="2" y="9" width="5" height="2"/><rect x="2" y="15" width="5" height="2"/><rect x="2" y="21" width="5" height="2"/>
+    <rect x="25" y="9" width="5" height="2"/><rect x="25" y="15" width="5" height="2"/><rect x="25" y="21" width="5" height="2"/>
+  </g>
+  <rect x="6" y="6" width="20" height="20" rx="2" fill="#1d2b44" stroke="#5f7aa8"/>
+  <text x="16" y="21" text-anchor="middle" font-family="Tahoma, Verdana, sans-serif" font-size="12" font-weight="bold" fill="#8fd18f">M</text>
+</svg>
