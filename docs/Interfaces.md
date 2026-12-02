@@ -69,17 +69,18 @@ Sea `instruction[31:0]` la instrucción leída de la memoria de instrucciones.
 | `pc`                 | `src/pc.v`                 | `tb/tb_pc_imem.v`       | Implementado |
 | `instruction_memory` | `src/instruction_memory.v` | `tb/tb_pc_imem.v`       | Implementado |
 | `next_pc_logic`      | `src/next_pc_logic.v`      | `tb/tb_next_pc_logic.v` | Implementado |
-| `register_file`      | `src/register_file.v`      | `tb/tb_register_file.v` | Pendiente    |
+| `register_file`      | `src/register_file.v`      | `tb/tb_register_file.v` | Implementado |
 | `alu`                | `src/alu.v`                | `tb/tb_alu.v`           | Implementado |
 | `alu_control`        | `src/alu_control.v`        | `tb/tb_alu_control.v`   | Implementado |
 | `control_unit`       | `src/control_unit.v`       | `tb/tb_control_unit.v`  | Implementado |
 | `data_memory`        | `src/data_memory.v`        | `tb/tb_data_memory.v`   | Implementado |
-| `sign_ext`           | `src/sign_ext.v`           | `tb/tb_sign_ext.v`      | Pendiente    |
-| `mux2`               | `src/mux2.v`               | `tb/tb_mux2.v`          | Pendiente    |
+| `sign_ext`           | `src/sign_ext.v`           | `tb/tb_sign_ext.v`      | Implementado |
+| `mux2`               | `src/mux2.v`               | `tb/tb_mux2.v`          | Implementado |
 | `mips_top`           | `src/mips_top.v`           | `tb/tb_mips_top.v`      | Pendiente    |
 
 Prueba en conjunto de `control_unit` + `data_memory`: `tb/tb_control_dmem.v`.
 Prueba en conjunto de la ruta de la ALU (`control_unit` + `alu_control` + `alu`): `tb/tb_alu_path.v`.
+Prueba en conjunto de la ruta de ejecución y escritura (todos los módulos menos PC, memoria de instrucciones y siguiente PC): `tb/tb_exec_path.v`.
 
 #### 4.2 `pc` — Contador de programa
 
@@ -129,6 +130,8 @@ Combinacional. Calcula:
 #### 4.5 `register_file` — Banco de registros
 
 32 registros de 32 bits. **Dos lecturas combinacionales** y **una escritura en flanco de subida**. El registro 0 vale siempre 0 y descarta escrituras. Equivalencia con las etiquetas del diagrama: `read_reg1` = AR1, `read_reg2` = AR2, `write_reg` = AW, `read_data1` = DR1, `read_data2` = DR2, `write_data` = DW.
+
+Arreglo interno: `reg [31:0] regs [0:31]`. La línea 0 del archivo de precarga se ignora (`$zero` siempre 0). Si en un mismo ciclo se lee y se escribe un registro, la lectura entrega el valor anterior y el nuevo se guarda en el flanco.
 
 | Parámetro   | Valor por defecto     | Descripción                                 |
 | ----------- | --------------------- | ------------------------------------------- |
@@ -367,7 +370,7 @@ MIPS/
 ### 10. Pendientes por confirmar
 
 - [ ] Numeración de `Mux1` a `Mux3` frente a la Figura 1 del curso (aquí se asignó en el orden de Patterson y Hennessy: `RegDst`, `ALUSrc`, `MemtoReg`).
-- [ ] Nombres de puertos de `register_file` frente al issue del banco de registros (#6).
+- [x] Nombres de puertos de `register_file`: los de la sección 4.5 (implementado en el issue #6).
 - [x] Comportamiento de `ALUCtrl` ante un `funct` no soportado: `3'bxxx` (implementado en `alu_control`; la ALU también responde `xxx` ante un código no válido).
 - [ ] Puertos del `mips_top` (solo `clk` y `reset` propuestos).
 - [ ] Nombre del extensor: `sign_ext` (nombre del diagrama) frente a uno más descriptivo como `imm_ext`.

@@ -51,9 +51,11 @@ $Tests = @(
     @{ Name = "control_dmem";  Tb = "tb/tb_control_dmem.v";  Src = @("src/control_unit.v", "src/data_memory.v") },
     @{ Name = "alu";           Tb = "tb/tb_alu.v";           Src = @("src/alu.v") },
     @{ Name = "alu_control";   Tb = "tb/tb_alu_control.v";   Src = @("src/alu_control.v") },
-    @{ Name = "alu_path";      Tb = "tb/tb_alu_path.v";      Src = @("src/control_unit.v", "src/alu_control.v", "src/alu.v") }
-    # @{ Name = "register_file"; Tb = "tb/tb_register_file.v"; Src = @("src/register_file.v") },
-    # @{ Name = "sign_ext";      Tb = "tb/tb_sign_ext.v";      Src = @("src/sign_ext.v") },
+    @{ Name = "alu_path";      Tb = "tb/tb_alu_path.v";      Src = @("src/control_unit.v", "src/alu_control.v", "src/alu.v") },
+    @{ Name = "register_file"; Tb = "tb/tb_register_file.v"; Src = @("src/register_file.v") },
+    @{ Name = "sign_ext";      Tb = "tb/tb_sign_ext.v";      Src = @("src/sign_ext.v") },
+    @{ Name = "mux2";          Tb = "tb/tb_mux2.v";          Src = @("src/mux2.v") },
+    @{ Name = "exec_path";     Tb = "tb/tb_exec_path.v";     Src = @("src/control_unit.v", "src/register_file.v", "src/sign_ext.v", "src/mux2.v", "src/alu_control.v", "src/alu.v", "src/data_memory.v") }
     # @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) }
 )
 
