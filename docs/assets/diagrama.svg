@@ -2,63 +2,74 @@
 <title>Datapath monociclo MIPS de 32 bits (mips_top)</title>
 <desc>Generado por scripts/generar_diagrama.py a partir de docs/Interfaces.md</desc>
 <defs>
-<marker id="ad" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#222222"/></marker>
-<marker id="ac" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1a5fb4"/></marker>
-<marker id="ak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#7a7a7a"/></marker>
+<marker id="dp-ad" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#222222"/></marker>
+<marker id="dp-ac" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1a5fb4"/></marker>
+<marker id="dp-ak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#7a7a7a"/></marker>
+<marker id="dp-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d9480f"/></marker>
+<marker id="dp-ach" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1a5fb4"/></marker>
 </defs>
 <rect width="1480" height="1000" fill="#ffffff"/>
 <rect x="135" y="40" width="1145" height="186" rx="8" fill="#f7f7f4" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="7 5"/>
 <rect x="20" y="740" width="340" height="240" rx="4" fill="#ffffff" stroke="#b9b9b9" stroke-width="1"/>
-<g fill="none" stroke-linejoin="round">
-<path d="M1240,120 L1320,120 L1320,16 L90,16 L90,470" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M120,535 L190,535" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M150,535 L150,130 L220,130" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M196,90 L220,90" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M280,110 L385.5,110 A4.5,4.5 0 0 1 394.5,110 L1072.7,110" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M653,110 L653,92" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M900,110 L900,150 L920,150" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M586,66 L630,66" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M676,62 L1170,62 L1170,100 L1202.7,100" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M866,190 L920,190" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M980,170 L1015,170 L1015,150 L1072.7,150" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1110,130 L1150,130 L1150,140 L1202.7,140" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M330,535 L390,535" stroke="#222222" stroke-width="1.8"/>
-<path d="M390,66 L390,835 L570.5,835 A4.5,4.5 0 0 1 579.5,835 L930,835" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M390,66 L534,66" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M390,330 L520,330" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M390,480 L495.5,480 A4.5,4.5 0 0 1 504.5,480 L600,480" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M390,520 L495.5,520 A4.5,4.5 0 0 1 504.5,520 L600,520" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M450,520 L450,590 L482.7,590" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M390,630 L482.7,630" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M390,740 L570.5,740 A4.5,4.5 0 0 1 579.5,740 L642,740" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M520,610 L545,610 L545,560 L600,560" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M780,480 L790.5,480 A4.5,4.5 0 0 1 799.5,480 L800.5,480 A4.5,4.5 0 0 1 809.5,480 L835.5,480 A4.5,4.5 0 0 1 844.5,480 L875.5,480 A4.5,4.5 0 0 1 884.5,480 L930,480" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M780,580 L790.5,580 A4.5,4.5 0 0 1 799.5,580 L800.5,580 A4.5,4.5 0 0 1 809.5,580 L835.5,580 A4.5,4.5 0 0 1 844.5,580 L862.7,580" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M822,580 L822,690 L835.5,690 A4.5,4.5 0 0 1 844.5,690 L985.5,690 A4.5,4.5 0 0 1 994.5,690 L1055.5,690 A4.5,4.5 0 0 1 1064.5,690 L1085,690 L1085,610 L1110,610" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M758,740 L800.5,740 A4.5,4.5 0 0 1 809.5,740 L840,740 L840,203" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M840,620 L862.7,620" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M900,600 L930,600" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1030,500 L1098,500 L1098,212" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1030,540 L1110,540" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1060,540 L1060,720 L1290,720 L1290,600 L1352.7,600" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1270,560 L1352.7,560" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1390,580 L1455,580 L1455,920 L575,920 L575,625 L600,625" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M990,790 L990,617" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M1090,182.0 L1090,170" stroke="#222222" stroke-width="1.8" marker-end="url(#ad)"/>
-<path d="M780,280 L835.5,280 A4.5,4.5 0 0 1 844.5,280 L1082,280 L1082,212" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,294 L835.5,294 A4.5,4.5 0 0 1 844.5,294 L1093.5,294 A4.5,4.5 0 0 1 1102.5,294 L1220,294 L1220,160" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,308 L835.5,308 A4.5,4.5 0 0 1 844.5,308 L1093.5,308 A4.5,4.5 0 0 1 1102.5,308 L1370,308 L1370,540" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,322 L835.5,322 A4.5,4.5 0 0 1 844.5,322 L1093.5,322 A4.5,4.5 0 0 1 1102.5,322 L1230,322 L1230,430" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,336 L835.5,336 A4.5,4.5 0 0 1 844.5,336 L1093.5,336 A4.5,4.5 0 0 1 1102.5,336 L1160,336 L1160,430" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,350 L835.5,350 A4.5,4.5 0 0 1 844.5,350 L880,350 L880,560" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,364 L805,364 L805,805 L930,805" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M780,378 L795,378 L795,705 L700,705 L700,718" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M540,402 L540,420 L500,420 L500,570" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M690,402 L690,430" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#ac)"/>
-<path d="M90,632 L90,600" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#ak)"/>
-<path d="M640,690 L640,660" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#ak)"/>
-<path d="M1190,690 L1190,660" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#ak)"/>
-<path d="M24,575 L60,575" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#ak)"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="square">
+<path d="M1240,120 L1320,120 L1320,16 L90,16 L90,470" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="next_pc" data-kind="data"/>
+<path d="M120,535 L190,535" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="pc_out" data-kind="data"/>
+<path d="M150,535 L150,130 L220,130" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="pc_out_npc" data-kind="data"/>
+<path d="M196,90 L220,90" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="const4" data-kind="data"/>
+<path d="M280,110 L385.5,110 A4.5,4.5 0 0 1 394.5,110 L653,110" stroke="#222222" stroke-width="1.8" data-net="pc_plus4" data-kind="data"/>
+<path d="M653,110 L1072.7,110" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="pc_plus4_seq" data-kind="data"/>
+<path d="M653,110 L653,92" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="pc_plus4_hi" data-kind="data"/>
+<path d="M900,110 L900,150 L920,150" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="pc_plus4_br" data-kind="data"/>
+<path d="M586,66 L630,66" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="jidx28" data-kind="data"/>
+<path d="M676,62 L1170,62 L1170,100 L1202.7,100" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="jump_target" data-kind="data"/>
+<path d="M866,190 L920,190" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="imm_sl2" data-kind="data"/>
+<path d="M980,170 L1015,170 L1015,150 L1072.7,150" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="branch_target" data-kind="data"/>
+<path d="M1110,130 L1150,130 L1150,140 L1202.7,140" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="mux4_out" data-kind="data"/>
+<path d="M330,535 L390,535" stroke="#222222" stroke-width="1.8" data-net="instruction" data-kind="data"/>
+<path d="M390,66 L390,330" stroke="#222222" stroke-width="1.8" data-net="bus_top" data-kind="data"/>
+<path d="M390,330 L390,535" stroke="#222222" stroke-width="1.8" data-net="bus_up" data-kind="data"/>
+<path d="M390,535 L390,740" stroke="#222222" stroke-width="1.8" data-net="bus_low" data-kind="data"/>
+<path d="M390,740 L390,835" stroke="#222222" stroke-width="1.8" data-net="bus_funct" data-kind="data"/>
+<path d="M390,835 L570.5,835 A4.5,4.5 0 0 1 579.5,835 L930,835" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="funct" data-kind="data"/>
+<path d="M390,66 L534,66" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="instr_index" data-kind="data"/>
+<path d="M390,330 L520,330" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="opcode" data-kind="data"/>
+<path d="M390,480 L495.5,480 A4.5,4.5 0 0 1 504.5,480 L600,480" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="rs" data-kind="data"/>
+<path d="M390,520 L450,520" stroke="#222222" stroke-width="1.8" data-net="rt" data-kind="data"/>
+<path d="M450,520 L495.5,520 A4.5,4.5 0 0 1 504.5,520 L600,520" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="rt_rr2" data-kind="data"/>
+<path d="M450,520 L450,590 L482.7,590" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="rt_mux" data-kind="data"/>
+<path d="M390,630 L482.7,630" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="rd" data-kind="data"/>
+<path d="M390,740 L570.5,740 A4.5,4.5 0 0 1 579.5,740 L642,740" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="imm16" data-kind="data"/>
+<path d="M520,610 L545,610 L545,560 L600,560" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="write_reg" data-kind="data"/>
+<path d="M780,480 L790.5,480 A4.5,4.5 0 0 1 799.5,480 L800.5,480 A4.5,4.5 0 0 1 809.5,480 L835.5,480 A4.5,4.5 0 0 1 844.5,480 L875.5,480 A4.5,4.5 0 0 1 884.5,480 L930,480" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="read_data1" data-kind="data"/>
+<path d="M780,580 L790.5,580 A4.5,4.5 0 0 1 799.5,580 L800.5,580 A4.5,4.5 0 0 1 809.5,580 L822,580" stroke="#222222" stroke-width="1.8" data-net="read_data2" data-kind="data"/>
+<path d="M822,580 L835.5,580 A4.5,4.5 0 0 1 844.5,580 L862.7,580" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="read_data2_mux" data-kind="data"/>
+<path d="M822,580 L822,690 L835.5,690 A4.5,4.5 0 0 1 844.5,690 L985.5,690 A4.5,4.5 0 0 1 994.5,690 L1055.5,690 A4.5,4.5 0 0 1 1064.5,690 L1085,690 L1085,610 L1110,610" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="read_data2_mem" data-kind="data"/>
+<path d="M758,740 L800.5,740 A4.5,4.5 0 0 1 809.5,740 L840,740 L840,620" stroke="#222222" stroke-width="1.8" data-net="imm32" data-kind="data"/>
+<path d="M840,620 L862.7,620" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="imm32_mux" data-kind="data"/>
+<path d="M840,620 L840,203" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="imm32_br" data-kind="data"/>
+<path d="M900,600 L930,600" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="alu_b" data-kind="data"/>
+<path d="M1030,500 L1098,500 L1098,212" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="zero" data-kind="data"/>
+<path d="M1030,540 L1060,540" stroke="#222222" stroke-width="1.8" data-net="alu_result" data-kind="data"/>
+<path d="M1060,540 L1110,540" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="alu_result_mem" data-kind="data"/>
+<path d="M1060,540 L1060,720 L1290,720 L1290,600 L1352.7,600" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="alu_result_wb" data-kind="data"/>
+<path d="M1270,560 L1352.7,560" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="mem_read_data" data-kind="data"/>
+<path d="M1390,580 L1455,580 L1455,920 L575,920 L575,625 L600,625" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="write_data" data-kind="data"/>
+<path d="M990,790 L990,617" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="aluctrl" data-kind="data"/>
+<path d="M1090,182.0 L1090,170" stroke="#222222" stroke-width="1.8" marker-end="url(#dp-ad)" data-arrow="1" data-net="take_branch" data-kind="data"/>
+<path d="M780,280 L835.5,280 A4.5,4.5 0 0 1 844.5,280 L1082,280 L1082,212" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_branch" data-kind="ctrl"/>
+<path d="M780,294 L835.5,294 A4.5,4.5 0 0 1 844.5,294 L1093.5,294 A4.5,4.5 0 0 1 1102.5,294 L1220,294 L1220,160" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_jump" data-kind="ctrl"/>
+<path d="M780,308 L835.5,308 A4.5,4.5 0 0 1 844.5,308 L1093.5,308 A4.5,4.5 0 0 1 1102.5,308 L1370,308 L1370,540" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_memtoreg" data-kind="ctrl"/>
+<path d="M780,322 L835.5,322 A4.5,4.5 0 0 1 844.5,322 L1093.5,322 A4.5,4.5 0 0 1 1102.5,322 L1230,322 L1230,430" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_memread" data-kind="ctrl"/>
+<path d="M780,336 L835.5,336 A4.5,4.5 0 0 1 844.5,336 L1093.5,336 A4.5,4.5 0 0 1 1102.5,336 L1160,336 L1160,430" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_memwrite" data-kind="ctrl"/>
+<path d="M780,350 L835.5,350 A4.5,4.5 0 0 1 844.5,350 L880,350 L880,560" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_alusrc" data-kind="ctrl"/>
+<path d="M780,364 L805,364 L805,805 L930,805" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_aluop" data-kind="ctrl"/>
+<path d="M780,378 L795,378 L795,705 L700,705 L700,718" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_extop" data-kind="ctrl"/>
+<path d="M540,402 L540,420 L500,420 L500,570" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_regdst" data-kind="ctrl"/>
+<path d="M690,402 L690,430" stroke="#1a5fb4" stroke-width="1.4" marker-end="url(#dp-ac)" data-arrow="1" data-net="c_regwrite" data-kind="ctrl"/>
+<path d="M90,632 L90,600" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#dp-ak)" data-arrow="1" data-net="clk" data-kind="clk"/>
+<path d="M640,690 L640,660" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#dp-ak)" data-arrow="1" data-net="clk" data-kind="clk"/>
+<path d="M1190,690 L1190,660" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#dp-ak)" data-arrow="1" data-net="clk" data-kind="clk"/>
+<path d="M24,575 L60,575" stroke="#7a7a7a" stroke-width="1.3" marker-end="url(#dp-ak)" data-arrow="1" data-net="reset" data-kind="clk"/>
 <line x1="1296" y1="125" x2="1304" y2="115" stroke="#222222" stroke-width="1.2"/>
 <line x1="168" y1="540" x2="176" y2="530" stroke="#222222" stroke-width="1.2"/>
 <line x1="145" y1="204" x2="155" y2="196" stroke="#222222" stroke-width="1.2"/>
@@ -87,28 +98,28 @@
 <line x1="985" y1="756" x2="995" y2="748" stroke="#222222" stroke-width="1.2"/>
 <line x1="901" y1="810" x2="909" y2="800" stroke="#222222" stroke-width="1.2"/>
 </g>
-<polygon points="220.0,70.0 280.0,90.0 280.0,130.0 220.0,150.0 220.0,118.0 233.2,110.0 220.0,102.0" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<ellipse cx="560" cy="66" rx="26" ry="13" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<rect x="630" y="46" width="46" height="46" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<ellipse cx="840" cy="190" rx="26" ry="13" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<polygon points="920.0,130.0 980.0,150.0 980.0,190.0 920.0,210.0 920.0,178.0 933.2,170.0 920.0,162.0" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<ellipse cx="1090" cy="130" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
-<path d="M1075.0,212 L1075.0,197.0 A15.0,15.0 0 0 1 1105.0,197.0 L1105.0,212 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
-<ellipse cx="1220" cy="120" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
-<rect x="60" y="470" width="60" height="130" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
+<polygon points="220.0,70.0 280.0,90.0 280.0,130.0 220.0,150.0 220.0,118.0 233.2,110.0 220.0,102.0" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="npc_add4"/>
+<ellipse cx="560" cy="66" rx="26" ry="13" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="npc_sl2j"/>
+<rect x="630" y="46" width="46" height="46" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="npc_concat"/>
+<ellipse cx="840" cy="190" rx="26" ry="13" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="npc_sl2b"/>
+<polygon points="920.0,130.0 980.0,150.0 980.0,190.0 920.0,210.0 920.0,178.0 933.2,170.0 920.0,162.0" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="npc_addb"/>
+<ellipse cx="1090" cy="130" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6" data-blk="npc_mux4"/>
+<path d="M1075.0,212 L1075.0,197.0 A15.0,15.0 0 0 1 1105.0,197.0 L1105.0,212 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6" data-blk="npc_and"/>
+<ellipse cx="1220" cy="120" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6" data-blk="npc_mux5"/>
+<rect x="60" y="470" width="60" height="130" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_pc"/>
 <polyline points="82,600 90,590 98,600" fill="none" stroke="#222222" stroke-width="1.3"/>
-<rect x="190" y="440" width="140" height="190" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<rect x="520" y="262" width="260" height="140" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<rect x="600" y="430" width="180" height="230" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
+<rect x="190" y="440" width="140" height="190" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_imem"/>
+<rect x="520" y="262" width="260" height="140" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_control"/>
+<rect x="600" y="430" width="180" height="230" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_regfile"/>
 <polyline points="632,660 640,650 648,660" fill="none" stroke="#222222" stroke-width="1.3"/>
-<ellipse cx="500" cy="610" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
-<ellipse cx="700" cy="740" rx="58" ry="22" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<ellipse cx="880" cy="600" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
-<polygon points="930.0,430.0 1030.0,485.0 1030.0,595.0 930.0,650.0 930.0,562.0 952.0,540.0 930.0,518.0" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<rect x="930" y="790" width="120" height="60" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
-<rect x="1110" y="430" width="160" height="230" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6"/>
+<ellipse cx="500" cy="610" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6" data-blk="u_mux1"/>
+<ellipse cx="700" cy="740" rx="58" ry="22" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_sign_ext"/>
+<ellipse cx="880" cy="600" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6" data-blk="u_mux2"/>
+<polygon points="930.0,430.0 1030.0,485.0 1030.0,595.0 930.0,650.0 930.0,562.0 952.0,540.0 930.0,518.0" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_alu"/>
+<rect x="930" y="790" width="120" height="60" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_alu_control"/>
+<rect x="1110" y="430" width="160" height="230" rx="3" fill="#eef3fb" stroke="#222222" stroke-width="1.6" data-blk="u_dmem"/>
 <polyline points="1182,660 1190,650 1198,660" fill="none" stroke="#222222" stroke-width="1.3"/>
-<ellipse cx="1370" cy="580" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<ellipse cx="1370" cy="580" rx="20" ry="40" fill="#ffffff" stroke="#222222" stroke-width="1.6" data-blk="u_mux3"/>
 <line x1="34" y1="790" x2="82" y2="790" stroke="#222222" stroke-width="1.8"/>
 <line x1="54" y1="795" x2="62" y2="785" stroke="#222222" stroke-width="1.2"/>
 <line x1="34" y1="813" x2="82" y2="813" stroke="#1a5fb4" stroke-width="1.4"/>
@@ -118,19 +129,19 @@
 <path d="M34,859 L54.0,859 A4,4 0 0 1 62.0,859 L82,859" fill="none" stroke="#222222" stroke-width="1.8"/>
 <line x1="58.0" y1="850" x2="58.0" y2="868" stroke="#222222" stroke-width="1.8"/>
 <rect x="34" y="944" width="48" height="14" rx="3" fill="#f7f7f4" stroke="#8a8a8a" stroke-dasharray="5 4"/>
-<circle cx="150" cy="535" r="3.4" fill="#222222"/>
-<circle cx="653" cy="110" r="3.4" fill="#222222"/>
-<circle cx="900" cy="110" r="3.4" fill="#222222"/>
-<circle cx="390" cy="535" r="3.4" fill="#222222"/>
-<circle cx="390" cy="330" r="3.4" fill="#222222"/>
-<circle cx="390" cy="480" r="3.4" fill="#222222"/>
-<circle cx="390" cy="520" r="3.4" fill="#222222"/>
-<circle cx="450" cy="520" r="3.4" fill="#222222"/>
-<circle cx="390" cy="630" r="3.4" fill="#222222"/>
-<circle cx="390" cy="740" r="3.4" fill="#222222"/>
-<circle cx="822" cy="580" r="3.4" fill="#222222"/>
-<circle cx="840" cy="620" r="3.4" fill="#222222"/>
-<circle cx="1060" cy="540" r="3.4" fill="#222222"/>
+<circle cx="150" cy="535" r="3.4" fill="#222222" data-net="pc_out"/>
+<circle cx="653" cy="110" r="3.4" fill="#222222" data-net="pc_plus4"/>
+<circle cx="900" cy="110" r="3.4" fill="#222222" data-net="pc_plus4_seq"/>
+<circle cx="390" cy="535" r="3.4" fill="#222222" data-net="bus_up"/>
+<circle cx="390" cy="330" r="3.4" fill="#222222" data-net="bus_up"/>
+<circle cx="390" cy="480" r="3.4" fill="#222222" data-net="bus_up"/>
+<circle cx="390" cy="520" r="3.4" fill="#222222" data-net="bus_up"/>
+<circle cx="450" cy="520" r="3.4" fill="#222222" data-net="rt"/>
+<circle cx="390" cy="630" r="3.4" fill="#222222" data-net="bus_low"/>
+<circle cx="390" cy="740" r="3.4" fill="#222222" data-net="bus_low"/>
+<circle cx="822" cy="580" r="3.4" fill="#222222" data-net="read_data2"/>
+<circle cx="840" cy="620" r="3.4" fill="#222222" data-net="imm32"/>
+<circle cx="1060" cy="540" r="3.4" fill="#222222" data-net="alu_result"/>
 <text x="147" y="60" font-family="Consolas, 'Lucida Console', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#222222" text-anchor="start" font-weight="bold">next_pc_logic</text>
 <text x="252" y="60" font-family="Consolas, 'Lucida Console', 'DejaVu Sans Mono', monospace" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="normal">u_next_pc</text>
 <text x="257.2" y="115.0" font-family="Consolas, 'Lucida Console', 'DejaVu Sans Mono', monospace" font-size="15" fill="#222222" text-anchor="middle" font-weight="bold">+</text>
