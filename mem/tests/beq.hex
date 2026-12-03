@@ -1,0 +1,10 @@
+// Programa de tb/tb_beq.v (issue #24). Linea N -> direccion 4*N
+// Destino de beq tomado = PC + 4 + 4 * inmediato (extendido con signo)
+110A0002  // 0x00: beq $t0, $t2, 2    -> 7 != 3: NO tomado, PC = 0x04
+11090002  // 0x04: beq $t0, $t1, 2    -> 7 == 7: tomado, PC = 0x04 + 4 + 8 = 0x10
+20100001  // 0x08: addi $s0, $zero, 1 -> se salta (no debe ejecutarse)
+20110001  // 0x0C: addi $s1, $zero, 1 -> se salta (no debe ejecutarse)
+216B0001  // 0x10: addi $t3, $t3, 1   -> contador del ciclo
+116C0001  // 0x14: beq $t3, $t4, 1    -> sale del ciclo cuando $t3 == 2: PC = 0x14 + 4 + 4 = 0x1C
+1000FFFD  // 0x18: beq $zero, $zero, -3 -> salto hacia atras: PC = 0x18 + 4 - 12 = 0x10
+1000FFFF  // 0x1C: beq $zero, $zero, -1 -> fin del programa

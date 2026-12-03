@@ -61,11 +61,18 @@ $Tests = @(
     @{ Name = "exec_path";     Tb = "tb/tb_exec_path.v";     Src = @("src/control_unit.v", "src/register_file.v", "src/sign_ext.v", "src/mux2.v", "src/alu_control.v", "src/alu.v", "src/data_memory.v") },
     @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) },
     @{ Name = "ejemplo_base";  Tb = "tb/tb_ejemplo_base.v";  Src = $TopSrcs },
+<<<<<<< HEAD
     @{ Name = "humo";          Tb = "tb/tb_humo.v";          Src = $TopSrcs },
     @{ Name = "addsub";        Tb = "tb/tb_addsub.v";        Src = $TopSrcs },
     @{ Name = "andor";         Tb = "tb/tb_andor.v";         Src = $TopSrcs },
     @{ Name = "slt";           Tb = "tb/tb_slt.v";           Src = $TopSrcs },
     @{ Name = "j";             Tb = "tb/tb_j.v";             Src = $TopSrcs }
+=======
+    @{ Name = "addi_slti";     Tb = "tb/tb_addi_slti.v";     Src = $TopSrcs },
+    @{ Name = "andi_ori";      Tb = "tb/tb_andi_ori.v";      Src = $TopSrcs },
+    @{ Name = "lw_sw";         Tb = "tb/tb_lw_sw.v";         Src = $TopSrcs },
+    @{ Name = "beq";           Tb = "tb/tb_beq.v";           Src = $TopSrcs }
+>>>>>>> origin/main
 )
 
 function Show-Tests {
@@ -174,7 +181,10 @@ if ($Wave) {
     }
     else {
         Write-Host "Abriendo $vcd en GTKWave..."
-        Start-Process gtkwave -ArgumentList $vcd
+        # Si existe waves/<nombre>.gtkw, se abre con las señales ya acomodadas
+        $save = "waves/$($selected[0].Name).gtkw"
+        if (Test-Path $save) { Start-Process gtkwave -ArgumentList $vcd, $save }
+        else { Start-Process gtkwave -ArgumentList $vcd }
     }
 }
 
