@@ -23,8 +23,8 @@ export const grupos = [
   {
     titulo: 'Cierre',
     secciones: [
-      { id: 'conclusiones', titulo: 'Conclusiones individuales', estado: 'pendiente' },
-      { id: 'ia',           titulo: 'Declaración de uso de IA',  estado: 'borrador' },
+      { id: 'conclusiones', titulo: 'Conclusiones individuales', estado: 'listo' },
+      { id: 'ia',           titulo: 'Declaración de uso de IA',  estado: 'listo' },
       { id: 'referencias',  titulo: 'Referencias',               estado: 'listo' },
       { id: 'repositorio',  titulo: 'Repositorio',               estado: 'listo' },
     ],

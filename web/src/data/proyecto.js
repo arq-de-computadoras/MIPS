@@ -25,5 +25,6 @@ export const integrantes = [
     usuario: 'Cubos27',
     modulos: 'PC, memoria de instrucciones, memoria de datos, unidad de control, lógica de siguiente PC, testbench base y diagrama',
     pruebas: 'addi, slti, andi, ori, lw, sw y beq',
+    conclusion: 'Esta práctica, aunque me resultó extremadamente difícil por la organización del tiempo de desarrollo, me ayudó a entender mejor como funcionan algunos procesadores al mandar una instrucción en un lenguaje de programación de alto nivel, cosas que daba por hecho o que no me había preguntado, fueron respondidas tanto en clase como al momento de realizar el proyecto final.',
   },
 ]
