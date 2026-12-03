@@ -543,19 +543,19 @@ do sim/humo.do`}</pre>
                 <td>Claude (Anthropic)</td>
                 <td>Planeación</td>
                 <td>Backlog de issues, división de tareas y borrador del contrato de interfaces.</td>
-                <td>El equipo revisó y ajustó el contrato antes de programar.</td>
+                <td>El equipo revisó y ajustó el contrato y el backlog antes de programar.</td>
               </tr>
               <tr>
                 <td>Claude (Anthropic)</td>
-                <td>Código Verilog</td>
-                <td>data_memory.v, control_unit.v y sus testbenches; testbenches adicionales de PC, memoria de instrucciones, siguiente PC e integración; testbench base.</td>
-                <td>Simulación con Icarus Verilog: todas las pruebas pasan, y los testbenches detectan errores insertados a propósito.</td>
+                <td>Código Bash y PowerShell</td>
+                <td>Script de pruebas run_all.sh y run_all.ps1</td>
+                <td>El equipo leyó y editó los scripts antes de ejecutarlos y subirlos al repositorio.</td>
               </tr>
               <tr>
                 <td>Claude (Anthropic)</td>
                 <td>Sitio web</td>
                 <td>Estructura inicial de esta página (React y Vite).</td>
-                <td>Compilación y revisión visual.</td>
+                <td>Compilación, revisión visual y escritura del reporte web.</td>
               </tr>
             </tbody>
           </table>
