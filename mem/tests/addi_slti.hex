@@ -1,0 +1,7 @@
+// Programa de tb/tb_addi_slti.v (issue #21). Linea N -> direccion 4*N
+210AFFFB  // 0x00: addi $t2, $t0, -5      -> $t2 = 10 + (-5) = 5
+200BFFFF  // 0x04: addi $t3, $zero, -1    -> $t3 = -1 (0xFFFFFFFF)
+292C0004  // 0x08: slti $t4, $t1, 4       -> -3 < 4   -> $t4 = 1 (verdadero)
+290DFFFE  // 0x0C: slti $t5, $t0, -2      -> 10 < -2  -> $t5 = 0 (falso, inmediato negativo)
+292EFFFE  // 0x10: slti $t6, $t1, -2      -> -3 < -2  -> $t6 = 1 (verdadero, inmediato negativo)
+1000FFFF  // 0x14: beq $zero, $zero, -1   -> salta a si misma (fin del programa)
