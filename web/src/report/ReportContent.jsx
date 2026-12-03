@@ -528,7 +528,7 @@ do sim/humo.do`}</pre>
         {integrantes.map((i) => (
           <fieldset key={i.usuario}>
             <legend>{i.nombre ?? `@${i.usuario}`}</legend>
-            <p className="muted">Pendiente.</p>
+            <p>{i.conclusion ?? 'Pendiente.'}</p>
           </fieldset>
         ))}
       </Section>

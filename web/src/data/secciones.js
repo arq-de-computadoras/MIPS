@@ -16,15 +16,15 @@ export const grupos = [
   {
     titulo: 'Evidencias',
     secciones: [
-      { id: 'pruebas',   titulo: 'Pruebas y evidencias',  estado: 'borrador' },
-      { id: 'problemas', titulo: 'Problemas y soluciones', estado: 'borrador' },
+      { id: 'pruebas',   titulo: 'Pruebas y evidencias',  estado: 'listo' },
+      { id: 'problemas', titulo: 'Problemas y soluciones', estado: 'listo' },
     ],
   },
   {
     titulo: 'Cierre',
     secciones: [
-      { id: 'conclusiones', titulo: 'Conclusiones individuales', estado: 'pendiente' },
-      { id: 'ia',           titulo: 'Declaración de uso de IA',  estado: 'borrador' },
+      { id: 'conclusiones', titulo: 'Conclusiones individuales', estado: 'listo' },
+      { id: 'ia',           titulo: 'Declaración de uso de IA',  estado: 'listo' },
       { id: 'referencias',  titulo: 'Referencias',               estado: 'listo' },
       { id: 'repositorio',  titulo: 'Repositorio',               estado: 'listo' },
     ],
