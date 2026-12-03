@@ -1,0 +1,7 @@
+// Pruebas de add y sub (tb/tb_addsub.v)
+// Linea N -> direccion 4*N.
+01095820  // 0x00: add $t3, $t0, $t1      -> $t3 = 7 + 5 = 12 (dos positivos)
+010A6020  // 0x04: add $t4, $t0, $t2      -> $t4 = 7 + (-20) = -13 (con un negativo)
+01096822  // 0x08: sub $t5, $t0, $t1      -> $t5 = 7 - 5 = 2 (resultado positivo)
+01287022  // 0x0C: sub $t6, $t1, $t0      -> $t6 = 5 - 7 = -2 (resultado negativo)
+1000FFFF  // 0x10: beq $zero, $zero, -1   -> salta a si misma (fin del programa)
