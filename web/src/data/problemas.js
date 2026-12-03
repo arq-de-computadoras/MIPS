@@ -25,5 +25,24 @@ export const problemas = [
     titulo: 'Archivo de precarga en la carpeta equivocada',
     detalle: 'dmem_tb.hex quedó en mem/ en lugar de mem/tests/; la memoria no encontraba su estado inicial y 7 de 15 pruebas fallaban.',
     solucion: 'Se movió el archivo a mem/tests/, que es la ruta que usa el testbench.',
+  },  {
+    titulo: 'Los finales de línea de Windows rompieron run_all.sh',
+    detalle: 'Un commit hecho desde Windows guardó los scripts con CRLF. Bash leía el retorno de carro como parte de cada línea y run_all.sh dejó de correr en Linux y macOS.',
+    solucion: 'Se agregó .gitattributes: Git guarda todo con LF y los .sh siempre se escriben con LF, también en Windows.',
+  },
+  {
+    titulo: 'Icarus no guarda los registros ni la memoria en el .vcd',
+    detalle: 'El banco de registros y las memorias son arreglos, e Icarus no los incluye en el archivo de formas de onda, así que no aparecían en GTKWave.',
+    solucion: 'Cada testbench declara copias de los registros y palabras de memoria que revisa (reg_t0, mem_020…), que sí se guardan y se pueden graficar.',
+  },
+  {
+    titulo: 'No todo el equipo puede usar ModelSim',
+    detalle: 'Las capturas de unas pruebas se hicieron en ModelSim, pero un integrante no puede instalarlo.',
+    solucion: 'Se usan dos simuladores sobre los mismos archivos: ModelSim con sim/<prueba>.do, e Icarus con GTKWave mediante run_all. run_all decide si todas las pruebas pasan.',
+  },
+  {
+    titulo: 'Un merge se subió con conflictos sin resolver',
+    detalle: 'Al unir las dos ramas de pruebas quedaron marcas de conflicto en run_all.sh, run_all.ps1 y pruebas.js. La página dejó de compilar y run_all.sh perdió su permiso de ejecución.',
+    solucion: 'Se resolvió el merge conservando las pruebas de las dos ramas. Antes de hacer commit de un merge se revisa con git diff --cached --check.',
   },
 ]
