@@ -1,0 +1,13 @@
+// Memoria de datos inicial de tb/tb_lw_sw.v (issue #23)
+// Linea N = palabra N = direccion de byte 4*N
+00000000  // 0x000
+00000000  // 0x004
+00000000  // 0x008
+00000000  // 0x00C
+00000000  // 0x010
+00000000  // 0x014
+00000000  // 0x018
+55667788  // 0x01C: lw $t3, -4($s0) lee esta palabra
+00000000  // 0x020: aqui escribe sw $t1, 0($s0)
+11223344  // 0x024: lw $t2, 4($s0) lee esta palabra
+00000000  // 0x028: aqui escribe sw $t3, 8($s0)

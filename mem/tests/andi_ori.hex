@@ -1,0 +1,8 @@
+// Programa de tb/tb_andi_ori.v (issue #22). Linea N -> direccion 4*N
+// Todos los inmediatos tienen el bit 15 = 1: con extension con ceros los 16 bits
+// altos del inmediato valen 0; con extension con signo valdrian 0xFFFF.
+310A8000  // 0x00: andi $t2, $t0, 0x8000  -> 0xFFFFFFFF & 0x00008000 = 0x00008000
+312BF0F0  // 0x04: andi $t3, $t1, 0xF0F0  -> 0x12345678 & 0x0000F0F0 = 0x00005070
+340C8000  // 0x08: ori  $t4, $zero, 0x8000 -> 0x00000000 | 0x00008000 = 0x00008000
+352DFFFF  // 0x0C: ori  $t5, $t1, 0xFFFF  -> 0x12345678 | 0x0000FFFF = 0x1234FFFF
+1000FFFF  // 0x10: beq $zero, $zero, -1   -> salta a si misma (fin del programa)

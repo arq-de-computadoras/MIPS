@@ -43,6 +43,10 @@ TESTS=(
   "exec_path|tb/tb_exec_path.v|src/control_unit.v src/register_file.v src/sign_ext.v src/mux2.v src/alu_control.v src/alu.v src/data_memory.v"
   "mips_top|tb/tb_mips_top.v|src/*.v"
   "ejemplo_base|tb/tb_ejemplo_base.v|$TOP_SRCS"
+  "addi_slti|tb/tb_addi_slti.v|$TOP_SRCS"
+  "andi_ori|tb/tb_andi_ori.v|$TOP_SRCS"
+  "lw_sw|tb/tb_lw_sw.v|$TOP_SRCS"
+  "beq|tb/tb_beq.v|$TOP_SRCS"
 )
 
 # ------------------------------------------------------------------
@@ -188,7 +192,13 @@ if [[ $WAVE -eq 1 ]]; then
     echo "Abriendo $VCD en GTKWave..."
     # GTK3 usa Wayland o XWayland automáticamente en Hyprland.
     # Si falla o se ve mal: GDK_BACKEND=x11 ./scripts/run_all.sh <test> --wave
-    gtkwave "$VCD" >/dev/null 2>&1 &
+    # Si existe waves/<nombre>.gtkw, se abre con las señales ya acomodadas
+    SAVE="waves/$(basename "$SELECTED_TB" .v | sed 's/^tb_//').gtkw"
+    if [[ -f "$SAVE" ]]; then
+      gtkwave "$VCD" "$SAVE" >/dev/null 2>&1 &
+    else
+      gtkwave "$VCD" >/dev/null 2>&1 &
+    fi
   fi
 fi
 
