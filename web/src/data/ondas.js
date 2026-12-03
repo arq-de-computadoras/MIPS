@@ -39,4 +39,22 @@ export const explicacionOndas = {
       'Ciclo 3 (35 a 45 ns): or con $zero copia $t1 en $t6 = 0x00FF0F0F sin cambiarlo. alu_b vale 0 desde el ciclo 2 porque rt es $zero.',
     ],
   },
+  slt: {
+    titulo: 'slt y escritura en $zero (tb_slt)',
+    puntos: [
+      'ALUCtrl = 111 (slt) en los ciclos 0 a 3: la ALU resta y alu_result vale 1 o 0 según el signo, corregido por desbordamiento.',
+      'Ciclo 0 (10 a 15 ns): -3 < 2, alu_result = 1. Ciclo 1 (15 a 25 ns): 2 < -3, alu_result = 0. Comparando sin signo saldría al revés, porque -3 es 0xFFFFFFFD.',
+      'Ciclo 3 (35 a 45 ns): 0x80000000 < 0x7FFFFFFF da 1 aunque la resta da 0x00000001: la resta se desborda y la ALU lo corrige.',
+      'Ciclo 4 (45 a 55 ns): add $zero tiene RegWrite = 1, write_reg = 0 y alu_result = -1, pero $zero sigue en 0. En el ciclo 5 se lee $zero (read_data1 = 0) y $s0 queda en 2.',
+    ],
+  },
+  j: {
+    titulo: 'j: destino y siguiente PC (tb_j)',
+    puntos: [
+      'Ciclo 1 (15 a 25 ns): j adelante. Jump = 1 y next_pc = 0x18 = {pc_plus4[31:28], index 6, 00}; en el flanco de 25 ns el PC salta de 0x04 a 0x18.',
+      'RegWrite y MemWrite valen 0 durante los dos j: $t0, $t1, $t2 y Mem[0x00] no cambian en esos flancos.',
+      'Ciclo 3 (35 a 45 ns): j atras. next_pc = 0x10 (index 4) y el PC regresa de 0x1C a 0x10.',
+      'Las instrucciones de 0x08 y 0x0C nunca aparecen en pc_out: $t0 se queda en 1 y Mem[0x00] en 0. Desde el ciclo 5 (55 ns) el programa queda en 0x14.',
+    ],
+  },
 }

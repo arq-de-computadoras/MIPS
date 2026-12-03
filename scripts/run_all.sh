@@ -46,6 +46,8 @@ TESTS=(
   "humo|tb/tb_humo.v|$TOP_SRCS"
   "addsub|tb/tb_addsub.v|$TOP_SRCS"
   "andor|tb/tb_andor.v|$TOP_SRCS"
+  "slt|tb/tb_slt.v|$TOP_SRCS"
+  "j|tb/tb_j.v|$TOP_SRCS"
 )
 
 # ------------------------------------------------------------------

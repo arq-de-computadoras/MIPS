@@ -1,0 +1,9 @@
+// Pruebas de slt y escritura en $zero (tb/tb_slt.v)
+// Linea N -> direccion 4*N.
+0109502A  // 0x00: slt $t2, $t0, $t1      -> -3 < 2: $t2 = 1 (sin signo seria falso)
+0128582A  // 0x04: slt $t3, $t1, $t0      -> 2 < -3: $t3 = 0 (sin signo seria verdadero)
+0129602A  // 0x08: slt $t4, $t1, $t1      -> 2 < 2: $t4 = 0 (iguales)
+01CF682A  // 0x0C: slt $t5, $t6, $t7      -> 0x80000000 < 0x7FFFFFFF: $t5 = 1 (la resta se desborda)
+01090020  // 0x10: add $zero, $t0, $t1    -> intenta escribir -1 en $zero: debe seguir en 0
+00098020  // 0x14: add $s0, $zero, $t1    -> $s0 = $zero + 2 = 2 (leer $zero da 0)
+1000FFFF  // 0x18: beq $zero, $zero, -1   -> salta a si misma (fin del programa)

@@ -63,7 +63,9 @@ $Tests = @(
     @{ Name = "ejemplo_base";  Tb = "tb/tb_ejemplo_base.v";  Src = $TopSrcs },
     @{ Name = "humo";          Tb = "tb/tb_humo.v";          Src = $TopSrcs },
     @{ Name = "addsub";        Tb = "tb/tb_addsub.v";        Src = $TopSrcs },
-    @{ Name = "andor";         Tb = "tb/tb_andor.v";         Src = $TopSrcs }
+    @{ Name = "andor";         Tb = "tb/tb_andor.v";         Src = $TopSrcs },
+    @{ Name = "slt";           Tb = "tb/tb_slt.v";           Src = $TopSrcs },
+    @{ Name = "j";             Tb = "tb/tb_j.v";             Src = $TopSrcs }
 )
 
 function Show-Tests {

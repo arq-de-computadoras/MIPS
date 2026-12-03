@@ -1,0 +1,12 @@
+// Prueba de j (tb/tb_j.v): un salto hacia adelante y uno hacia atras
+// Linea N -> direccion 4*N.
+20080001  // 0x00: addi $t0, $zero, 1     -> $t0 = 1
+08000006  // 0x04: j adelante             -> salta a 0x18: se brincan 0x08 y 0x0C
+20080063  // 0x08: addi $t0, $zero, 99    -> no se ejecuta
+AC080000  // 0x0C: sw $t0, 0($zero)       -> no se ejecuta: Mem[0x00] sigue en 0
+//        atras:
+200A0007  // 0x10: addi $t2, $zero, 7     -> $t2 = 7: llego con el j hacia atras
+1000FFFF  // 0x14: beq $zero, $zero, -1   -> salta a si misma (fin del programa)
+//        adelante:
+20090005  // 0x18: addi $t1, $zero, 5     -> $t1 = 5: llego con el j hacia adelante
+08000004  // 0x1C: j atras                -> salta hacia atras a 0x10
