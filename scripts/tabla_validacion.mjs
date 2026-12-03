@@ -30,7 +30,7 @@ const lineas = [
   '<!-- Archivo generado por scripts/tabla_validacion.mjs a partir de web/src/data/pruebas.js. No editar a mano. -->',
   '',
   'Una fila por caso de prueba, ejecutado en el procesador completo (`mips_top`) con el testbench base (`tb/tb_base.v`).',
-  'Los controles van en el orden RegDst ALUSrc MemtoReg RegWrite MemRead MemWrite Branch Jump ExtOp ALUOp; `x` = no importa (en la simulación vale 0).',
+  'Controles: se listan los que valen 1 y ALUOp; el resto vale 0. ALUCtrl es la salida de alu_control.',
   '',
   `**Resumen:** ${pasan} casos pasan, ${fallan} fallan, ${pendientes} pendientes. ` +
     `Instrucciones obligatorias con al menos un caso que pasa: ${cubiertas.length} de 13` +
