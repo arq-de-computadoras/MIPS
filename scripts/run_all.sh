@@ -43,10 +43,18 @@ TESTS=(
   "exec_path|tb/tb_exec_path.v|src/control_unit.v src/register_file.v src/sign_ext.v src/mux2.v src/alu_control.v src/alu.v src/data_memory.v"
   "mips_top|tb/tb_mips_top.v|src/*.v"
   "ejemplo_base|tb/tb_ejemplo_base.v|$TOP_SRCS"
+<<<<<<< HEAD
+  "humo|tb/tb_humo.v|$TOP_SRCS"
+  "addsub|tb/tb_addsub.v|$TOP_SRCS"
+  "andor|tb/tb_andor.v|$TOP_SRCS"
+  "slt|tb/tb_slt.v|$TOP_SRCS"
+  "j|tb/tb_j.v|$TOP_SRCS"
+=======
   "addi_slti|tb/tb_addi_slti.v|$TOP_SRCS"
   "andi_ori|tb/tb_andi_ori.v|$TOP_SRCS"
   "lw_sw|tb/tb_lw_sw.v|$TOP_SRCS"
   "beq|tb/tb_beq.v|$TOP_SRCS"
+>>>>>>> origin/main
 )
 
 # ------------------------------------------------------------------
