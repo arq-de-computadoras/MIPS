@@ -16,8 +16,8 @@ export const grupos = [
   {
     titulo: 'Evidencias',
     secciones: [
-      { id: 'pruebas',   titulo: 'Pruebas y evidencias',  estado: 'borrador' },
-      { id: 'problemas', titulo: 'Problemas y soluciones', estado: 'borrador' },
+      { id: 'pruebas',   titulo: 'Pruebas y evidencias',  estado: 'listo' },
+      { id: 'problemas', titulo: 'Problemas y soluciones', estado: 'listo' },
     ],
   },
   {
