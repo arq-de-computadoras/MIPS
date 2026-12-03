@@ -11,6 +11,7 @@ import { modulos } from '../data/modulos.js'
 import { decodificacion, senales, operacionAlu } from '../data/control.js'
 import { usos } from '../data/caminos.js'
 import { explicacionOndas } from '../data/ondas.js'
+import { recorridos } from '../data/recorridos.js'
 
 // Imágenes que el equipo deja en docs/assets/ aparecen solas en el reporte.
 const diagramas = Object.values(import.meta.glob('../../../docs/assets/diagrama.{png,svg,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }))
@@ -441,6 +442,74 @@ do sim/humo.do`}</pre>
         ) : (
           <Pending>Capturas de las formas de onda con su explicación: al menos un recorrido completo de una instrucción tipo R, una tipo I y una tipo J.</Pending>
         )}
+
+        <h3>Recorridos completos: R, I y J</h3>
+        <p>
+          Una instrucción de cada formato seguida por todo el datapath, sobre su captura: qué hace cada etapa,
+          por qué cada señal de control vale lo que vale y qué se esperaba contra lo que se obtuvo.
+          Los valores son los de la simulación a la mitad del ciclo, cuando el testbench hace sus revisiones.
+        </p>
+        {recorridos.map((r) => {
+          const onda = ondas.find((o) => o.base === r.captura)
+          return (
+            <div key={r.id} className="walk">
+              <h4><span className="walk-fmt">{r.formato}</span> {r.titulo}</h4>
+              <p className="muted">
+                Prueba <code>{r.prueba}</code> (issue {r.issue}) · {r.herramienta}. {r.instante}
+              </p>
+              {onda && (
+                <figure className="figure walk-fig">
+                  <a href={onda.url} target="_blank" rel="noreferrer" title="Abrir en tamaño completo">
+                    <img src={onda.url} alt={`Forma de onda del recorrido: ${r.titulo}`} loading="lazy" />
+                  </a>
+                  <figcaption>Captura: {onda.explicacion?.titulo ?? onda.nombre}</figcaption>
+                </figure>
+              )}
+              <p><strong>Instrucción:</strong> <code>{r.ensamblador}</code> = <code>{r.codigo}</code>. <strong>Estado inicial:</strong> {r.estadoInicial}.</p>
+              <div className="table-wrap narrow">
+                <table>
+                  <thead><tr><th>Campo</th><th>Bits</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    {r.campos.map((c) => (
+                      <tr key={c.campo}><td>{c.campo}</td><td><code>{c.bits}</code></td><td>{c.valor}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ol className="walk-steps">
+                {r.etapas.map((e) => <li key={e.etapa}><strong>{e.etapa}.</strong> {e.texto}</li>)}
+              </ol>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr><th>Señal</th><th>Valor</th><th>Por qué</th><th>En la captura</th></tr></thead>
+                  <tbody>
+                    {r.controles.map((c) => (
+                      <tr key={c.senal}>
+                        <td><code>{c.senal}</code></td>
+                        <td><code>{c.valor}</code></td>
+                        <td>{c.porque}</td>
+                        <td className="nowrap">{c.captura ? 'Sí' : <span className="muted">No (la revisa el testbench)</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr><th>Qué</th><th>Esperado</th><th>Obtenido</th><th>Resultado</th></tr></thead>
+                  <tbody>
+                    {r.comparacion.map((c) => (
+                      <tr key={c.que}>
+                        <td>{c.que}</td><td>{c.esperado}</td><td>{c.obtenido}</td>
+                        <td><span className={`badge badge-${estadoPrueba.pasa}`}>{textoPrueba.pasa}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )
+        })}
       </Section>
 
       <Section id="problemas">
