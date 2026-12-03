@@ -1,0 +1,7 @@
+// Pruebas de and y or (tb/tb_andor.v)
+// Linea N -> direccion 4*N.
+01095824  // 0x00: and $t3, $t0, $t1      -> $t3 = 0x0F0F00FF & 0x00FF0F0F = 0x000F000F
+01096025  // 0x04: or $t4, $t0, $t1       -> $t4 = 0x0F0F00FF | 0x00FF0F0F = 0x0FFF0FFF
+01006824  // 0x08: and $t5, $t0, $zero    -> $t5 = 0 (mascara en 0; Zero = 1 pero no salta)
+01207025  // 0x0C: or $t6, $t1, $zero     -> $t6 = $t1 = 0x00FF0F0F (OR con 0 no cambia)
+1000FFFF  // 0x10: beq $zero, $zero, -1   -> salta a si misma (fin del programa)

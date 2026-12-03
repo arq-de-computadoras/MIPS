@@ -10,12 +10,18 @@ import { problemas } from '../data/problemas.js'
 import { modulos } from '../data/modulos.js'
 import { decodificacion, senales, operacionAlu } from '../data/control.js'
 import { usos } from '../data/caminos.js'
+import { explicacionOndas } from '../data/ondas.js'
 
 // Imágenes que el equipo deja en docs/assets/ aparecen solas en el reporte.
 const diagramas = Object.values(import.meta.glob('../../../docs/assets/diagrama.{png,svg,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }))
+const ordenOndas = Object.keys(explicacionOndas)
+const posicionOnda = (base) => (ordenOndas.includes(base) ? ordenOndas.indexOf(base) : ordenOndas.length)
 const ondas = Object.entries(import.meta.glob('../../../docs/assets/waveforms/*.{png,jpg,jpeg,gif,svg}', { eager: true, query: '?url', import: 'default' }))
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, url]) => ({ url, nombre: path.split('/').pop().replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') }))
+  .map(([path, url]) => {
+    const base = path.split('/').pop().replace(/\.[^.]+$/, '')
+    return { url, base, nombre: base.replace(/[_-]+/g, ' '), explicacion: explicacionOndas[base] }
+  })
+  .sort((a, b) => posicionOnda(a.base) - posicionOnda(b.base) || a.base.localeCompare(b.base))
 
 const contrato = (prefijo) => mdSection(interfacesMd, prefijo)
 
@@ -360,7 +366,10 @@ export default function ReportContent({ onOpenInterfaces }) {
 .\\scripts\\run_all.ps1
 
 # Una sola prueba y sus formas de onda
-./scripts/run_all.sh control_unit --wave`}</pre>
+./scripts/run_all.sh control_unit --wave
+
+# En ModelSim (ventana Transcript, desde la raíz del repo)
+do sim/humo.do`}</pre>
 
         <h3>Testbenches</h3>
         <div className="table-wrap">
@@ -411,14 +420,24 @@ export default function ReportContent({ onOpenInterfaces }) {
 
         <h3>Formas de onda</h3>
         {ondas.length > 0 ? (
-          <div className="gallery">
+          <>
+          <div className="waves">
             {ondas.map((o) => (
               <figure key={o.url} className="figure">
-                <img src={o.url} alt={`Forma de onda: ${o.nombre}`} loading="lazy" />
-                <figcaption>{o.nombre}</figcaption>
+                <a href={o.url} target="_blank" rel="noreferrer" title="Abrir en tamaño completo">
+                  <img src={o.url} alt={`Forma de onda: ${o.explicacion?.titulo ?? o.nombre}`} loading="lazy" />
+                </a>
+                <figcaption>
+                  <strong>{o.explicacion?.titulo ?? o.nombre}</strong>
+                  {o.explicacion && (
+                    <ul>{o.explicacion.puntos.map((p) => <li key={p}>{p}</li>)}</ul>
+                  )}
+                </figcaption>
               </figure>
             ))}
           </div>
+          <p className="muted">Haz clic en una captura para verla en tamaño completo.</p>
+          </>
         ) : (
           <Pending>Capturas de las formas de onda con su explicación: al menos un recorrido completo de una instrucción tipo R, una tipo I y una tipo J.</Pending>
         )}

@@ -60,7 +60,10 @@ $Tests = @(
     @{ Name = "mux2";          Tb = "tb/tb_mux2.v";          Src = @("src/mux2.v") },
     @{ Name = "exec_path";     Tb = "tb/tb_exec_path.v";     Src = @("src/control_unit.v", "src/register_file.v", "src/sign_ext.v", "src/mux2.v", "src/alu_control.v", "src/alu.v", "src/data_memory.v") },
     @{ Name = "mips_top";      Tb = "tb/tb_mips_top.v";      Src = @(Get-ChildItem src/*.v | ForEach-Object { "src/$($_.Name)" }) },
-    @{ Name = "ejemplo_base";  Tb = "tb/tb_ejemplo_base.v";  Src = $TopSrcs }
+    @{ Name = "ejemplo_base";  Tb = "tb/tb_ejemplo_base.v";  Src = $TopSrcs },
+    @{ Name = "humo";          Tb = "tb/tb_humo.v";          Src = $TopSrcs },
+    @{ Name = "addsub";        Tb = "tb/tb_addsub.v";        Src = $TopSrcs },
+    @{ Name = "andor";         Tb = "tb/tb_andor.v";         Src = $TopSrcs }
 )
 
 function Show-Tests {

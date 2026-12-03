@@ -197,6 +197,11 @@
 .figure img { display: block; max-width: 100%; background: #fff; border: 1px solid #c8c4b0; }
 .figure figcaption { margin-top: 4px; color: #555; font-size: 12px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.waves { max-width: 1000px; }
+.waves .figure { margin: 0 0 18px; }
+.waves figcaption { font-size: 13px; color: #333; }
+.waves figcaption ul { margin: 4px 0 0; padding-left: 20px; }
+.waves figcaption li { margin-bottom: 3px; }
 
 .refs li { margin-bottom: 6px; }
 .muted { color: #6b7280; }
