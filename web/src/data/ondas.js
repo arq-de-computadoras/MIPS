@@ -2,7 +2,7 @@
 // La clave es el nombre del archivo sin extensión (tb_<prueba>, en minúsculas): guarda la
 // captura con ese nombre y la explicación aparece debajo. El orden de aquí es el del reporte.
 // Las capturas de #16 a #20 son de ModelSim (sim/<prueba>.do) y las de #21 a #24 de GTKWave
-// (scripts/run_all.sh <prueba> --wave). ModelSim marca el eje en ps: 15000 ps = 15 ns.
+// (scripts/run_all.sh <prueba> --wave); de estas hay dos por prueba (tb_<prueba>_<parte>.png). ModelSim marca el eje en ps: 15000 ps = 15 ns.
 // Tiempos con el reloj de tb_base: la instrucción k va de 5 + 10k ns a 15 + 10k ns.
 
 export const explicacionOndas = {
@@ -59,42 +59,82 @@ export const explicacionOndas = {
       'Las instrucciones de 0x08 y 0x0C nunca aparecen en pc_out: $t0 se queda en 1 y Mem[0x00] en 0. Desde el ciclo 5 (55 ns) el programa queda en 0x14.',
     ],
   },
-  tb_addi_slti: {
-    titulo: 'addi y slti (tb_addi_slti)',
+  tb_addi_slti_registros: {
+    titulo: 'addi y slti (tb_addi_slti): registros',
     puntos: [
-      'ExtOp = 0 en las cinco instrucciones: el extensor copia el bit 15 en los 16 bits altos, así que imm16 = FFFB sale como imm32 = -5 y FFFE como -2.',
-      'ALUSrc = 1, así que alu_b es imm32 y no read_data2. RegDst = 0: se escribe en rt (write_reg = 10 a 14).',
-      'addi $t2, $t0, -5 suma 10 + (-5) con ALUCtrl = 010 y deja reg_t2 = 5. addi $t3, $zero, -1 deja reg_t3 = 0xFFFFFFFF.',
-      'slti usa ALUOp = 101 y ALUCtrl = 111: -3 < 4 da reg_t4 = 1 y -3 < -2 da reg_t6 = 1.',
-      'slti $t5, $t0, -2: 10 < -2 es falso y reg_t5 pasa de 7 a 0. Con el inmediato extendido con ceros valdría 65534 y daría 1, así que este caso prueba la extensión con signo.',
+      'Los registros de la prueba durante todo el programa. reg_t0 = 0x0000000A (10) y reg_t1 = 0xFFFFFFFD (-3) son los operandos y no cambian.',
+      'En 15 ns reg_t2 queda en 5 (addi $t2, $t0, -5). El 5, 0, 5 entre 5 y 15 ns es el ciclo de reset: la instrucción 0 escribe una vez durante el reset, tb_base recarga los registros y la instrucción se ejecuta de verdad en el flanco de 15 ns.',
+      'En 25 ns reg_t3 = 0xFFFFFFFF (addi $t3, $zero, -1) y en 35 ns reg_t4 = 1 (slti: -3 < 4).',
+      'En 45 ns reg_t5 pasa de 7 a 0 (slti: 10 < -2 es falso). Empieza en 7 para que se vea que slti sí escribe el 0.',
+      'En 55 ns reg_t6 = 1 (slti: -3 < -2). El marcador (29.69 ns) está en slti $t4, cuando $t4 todavía vale 0: se escribe en el flanco de 35 ns.',
     ],
   },
-  tb_andi_ori: {
-    titulo: 'andi y ori (tb_andi_ori)',
+  tb_addi_slti_extension: {
+    titulo: 'addi y slti (tb_addi_slti): extensión con signo',
     puntos: [
-      'ExtOp = 1 en las cuatro instrucciones: los 16 bits altos de imm32 son 0 aunque el bit 15 del inmediato valga 1 (8000 da 00008000 y FFFF da 0000FFFF).',
-      'andi $t2, $t0, 0x8000 (ALUCtrl = 000): FFFFFFFF & 00008000 = 00008000. Con extensión con signo daría FFFF8000.',
-      'andi $t3, $t1, 0xF0F0: 12345678 & 0000F0F0 = 00005070.',
-      'ori (ALUCtrl = 001): 0 | 0x8000 = 00008000 en reg_t4, y 12345678 | 0000FFFF = 1234FFFF en reg_t5, que conserva la mitad alta de $t1.',
+      'ExtOp vale 0 en todo el programa: el extensor copia el bit 15 de imm16 en los 16 bits altos de imm32.',
+      '0 a 15 ns, addi $t2, $t0, -5: imm16 = FFFB y imm32 = FFFFFFFB (-5). alu_result = 10 + (-5) = 5.',
+      '15 a 25 ns, addi $t3, $zero, -1: FFFF da FFFFFFFF y alu_result = 0 + (-1) = FFFFFFFF.',
+      '25 a 35 ns, slti $t4, $t1, 4: 0004 da 00000004 (bit 15 en 0, los bits altos quedan en 0) y alu_result = 1.',
+      '35 a 55 ns, los dos slti con -2: FFFE da FFFFFFFE. alu_result = 0 para 10 < -2 y 1 para -3 < -2. Si el inmediato se extendiera con ceros valdría 65534 y el primero daría 1.',
+      'Desde 55 ns, beq $zero, $zero, -1: FFFF da FFFFFFFF (-1) y alu_result = 0 - 0 = 0.',
     ],
   },
-  tb_lw_sw: {
-    titulo: 'lw y sw (tb_lw_sw)',
+  tb_andi_ori_registros: {
+    titulo: 'andi y ori (tb_andi_ori): registros',
     puntos: [
-      'En las cinco instrucciones ALUSrc = 1, ExtOp = 0 y ALUCtrl = 010: alu_result = read_data1 + imm32 es la dirección de byte ($s0 = 0x20 más el desplazamiento).',
-      'sw $t1, 0($s0): MemWrite = 1 y RegWrite = 0. El dato es read_data2 = CAFEBABE y mem_020 cambia en el flanco.',
-      'lw $t2, 4($s0): MemRead = 1, MemtoReg = 1 y RegWrite = 1. Lee 11223344 de 0x24 y Mux3 lo manda a write_data, que se guarda en reg_t2.',
-      'lw $t3, -4($s0) usa imm32 = -4 (dirección 0x1C, reg_t3 = 55667788) y sw $t3, 8($s0) lo guarda en 0x28 (mem_028).',
-      'lw $t4, 0($s0) lee de 0x20 el CAFEBABE que guardó el primer sw.',
+      'reg_t0 = 0xFFFFFFFF y reg_t1 = 0x12345678 son los operandos: tienen bits en 1 en la mitad alta, así un error de extensión se notaría ahí.',
+      'En 15 ns reg_t2 = 0x00008000 (andi $t2, $t0, 0x8000). El 8000, 0, 8000 entre 5 y 15 ns es el ciclo de reset.',
+      'En 25 ns reg_t3 = 0x00005070 (andi con 0xF0F0), en 35 ns reg_t4 = 0x00008000 (ori $zero con 0x8000) y en 45 ns reg_t5 = 0x1234FFFF (ori con 0xFFFF).',
+      'Ningún resultado tiene FFFF en la mitad alta: con extensión con signo saldrían 0xFFFF8000, 0x12345070, 0xFFFF8000 y 0xFFFFFFFF.',
     ],
   },
-  tb_beq: {
-    titulo: 'beq (tb_beq)',
+  tb_andi_ori_extension: {
+    titulo: 'andi y ori (tb_andi_ori): extensión con ceros',
     puntos: [
-      'En cada beq: Branch = 1, RegWrite = 0, ALUOp = 001 y ALUCtrl = 110. La ALU calcula rs - rt y Zero = 1 cuando son iguales; next_pc es pc_plus4, o pc_plus4 + 4·imm32 si Zero = 1.',
-      'PC 0x00: 7 - 3 = 4, Zero = 0 y next_pc = 0x04 (no tomado).',
-      'PC 0x04: 7 - 7 = 0, Zero = 1 y next_pc = 0x08 + 8 = 0x10 (tomado). 0x08 y 0x0C no se ejecutan, así que reg_s0 y reg_s1 siguen en 0.',
-      'PC 0x18: beq $zero, $zero, -3 da next_pc = 0x1C - 12 = 0x10 (hacia atrás). En la segunda vuelta $t3 = 2 = $t4, Zero = 1 y el programa termina en 0x1C.',
+      'ExtOp = 1 de 0 a 45 ns (las cuatro andi y ori) y baja a 0 en 45 ns, con el beq del final.',
+      '0 a 15 ns, andi $t2, $t0, 0x8000: imm16 = 8000 da imm32 = 00008000 y alu_result = FFFFFFFF & 00008000 = 00008000.',
+      '15 a 25 ns, andi $t3, $t1, 0xF0F0: 0000F0F0 y alu_result = 00005070.',
+      '25 a 35 ns, ori $t4, $zero, 0x8000 (donde está el marcador, 31.25 ns): imm32 = 00008000 y alu_result = 00008000.',
+      '35 a 45 ns, ori $t5, $t1, 0xFFFF: imm32 = 0000FFFF y alu_result = 1234FFFF.',
+      'Desde 45 ns el mismo imm16 = FFFF sale como FFFFFFFF porque ExtOp ya vale 0 (beq). Es la comparación directa entre las dos extensiones.',
+    ],
+  },
+  tb_lw_sw_sw: {
+    titulo: 'lw y sw (tb_lw_sw): sw $t1, 0($s0)',
+    puntos: [
+      'De 0 a 15 ns se ejecuta sw $t1, 0($s0): MemWrite = 1 y RegWrite = 0. alu_result = read_data1 + 0 = 0x20 es la dirección, y read_data2 = CAFEBABE es el dato que se guarda.',
+      'mem_020 pasa a CAFEBABE en el flanco de 15 ns. El CAFEBABE, 0, CAFEBABE de 5 a 15 ns es el ciclo de reset: la escritura del reset se borra cuando tb_base recarga la memoria. El marcador (4.34 ns) cae en ese ciclo, con mem_020 todavía en 0.',
+      '35 a 45 ns, sw $t3, 8($s0): MemWrite = 1 otra vez, dirección 0x28 y dato read_data2 = 55667788.',
+      'En los dos sw, RegWrite = 0: no se escribe ningún registro aunque la ALU calcule un valor.',
+    ],
+  },
+  tb_lw_sw_lw: {
+    titulo: 'lw y sw (tb_lw_sw): lw $t2, 4($s0)',
+    puntos: [
+      'Marcador en 18.74 ns, dentro de lw $t2, 4($s0) (15 a 25 ns): MemWrite = 0 y RegWrite = 1.',
+      'read_data1 = 0x20 ($s0) más el desplazamiento 4 da alu_result = 0x24, y la memoria entrega mem_read_data = 11223344, que es lo que queda en $t2.',
+      '25 a 35 ns, lw $t3, -4($s0): alu_result = 0x1C (desplazamiento negativo) y mem_read_data = 55667788.',
+      '45 a 55 ns, lw $t4, 0($s0): alu_result = 0x20 y mem_read_data = CAFEBABE, el dato que guardó el primer sw.',
+      'read_data2 en un lw es el valor de rt antes de escribirlo y no se usa: MemWrite = 0.',
+    ],
+  },
+  tb_beq_tomado: {
+    titulo: 'beq (tb_beq): salto tomado',
+    puntos: [
+      'Marcador en 21.05 ns, dentro de beq $t0, $t1, 2 en 0x04 (15 a 25 ns): Zero = 1 porque 7 - 7 = 0, así que next_pc = 0x10 en lugar de pc_plus4 = 0x08 (0x08 + 4·2 = 0x10).',
+      '0 a 15 ns, beq $t0, $t2, 2 en 0x00: 7 - 3 ≠ 0, Zero = 0 y next_pc = pc_plus4 = 0x04 (no tomado).',
+      'reg_s0 y reg_s1 se quedan en 0 todo el tiempo: los addi de 0x08 y 0x0C que el salto se brinca nunca se ejecutan.',
+      'Siempre que Zero = 0, next_pc = pc_plus4. Cuando el salto se toma, next_pc es distinto: 0x10 en 15 a 25 ns, 0x10 otra vez hacia atrás en 45 a 55 ns y 0x1C en 65 a 75 ns.',
+    ],
+  },
+  tb_beq_ciclo: {
+    titulo: 'beq (tb_beq): ciclo, no tomado y hacia atrás',
+    puntos: [
+      'Las mismas señales que la captura anterior; el marcador (62.33 ns) está en addi $t3 de la segunda vuelta (0x10), por eso Zero = 0 y next_pc = pc_plus4 = 0x14.',
+      '35 a 45 ns, beq $t3, $t4, 1 en 0x14 con $t3 = 1 y $t4 = 2: Zero = 0 y next_pc = pc_plus4 = 0x18 (no tomado).',
+      '45 a 55 ns, beq $zero, $zero, -3 en 0x18: Zero = 1 y next_pc = 0x1C - 12 = 0x10 (tomado hacia atrás), mientras pc_plus4 = 0x1C.',
+      '65 a 75 ns, el mismo beq de 0x14 con $t3 = 2 = $t4: Zero = 1 y next_pc = 0x1C (sale del ciclo). Desde 75 ns el programa se queda en 0x1C.',
     ],
   },
 }
